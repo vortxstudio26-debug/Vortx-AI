@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VORTX AI — IMAX 70mm Film-Production Workstation</title>
+  <title>VORTX AI — Real Photorealistic IMAX Video Studio</title>
   <style>
     :root {
       --bg-void: #020408;
@@ -17,17 +17,13 @@
       --white-pure: #ffffff;
       --white-soft: #e2e8f0;
       --text-muted: #8aa0c4;
-      --border-subtle: rgba(59, 130, 246, 0.22);
-      --border-strong: rgba(255, 255, 255, 0.16);
+      --border-subtle: rgba(59, 130, 246, 0.24);
+      --border-strong: rgba(255, 255, 255, 0.18);
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background-color: var(--bg-void);
@@ -42,27 +38,22 @@
         radial-gradient(circle at 85% 88%, rgba(11, 36, 71, 0.35), transparent 48%);
     }
 
-    /* Top Workstation Header */
     header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 24px;
-      background: rgba(6, 11, 22, 0.92);
+      padding: 14px 20px;
+      background: rgba(6, 11, 22, 0.94);
       border-bottom: 1px solid var(--border-subtle);
       backdrop-filter: blur(12px);
       position: sticky;
       top: 0;
       z-index: 50;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; }
 
     .brand-mark {
       width: 34px;
@@ -74,13 +65,7 @@
       color: var(--bg-void);
       font-weight: 900;
       font-size: 16px;
-      letter-spacing: -0.04em;
       box-shadow: 0 0 18px var(--blue-glow);
-    }
-
-    .brand-title {
-      display: flex;
-      flex-direction: column;
     }
 
     .brand-title h1 {
@@ -94,17 +79,11 @@
     .brand-title span {
       font-family: var(--font-mono);
       font-size: 10px;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.16em;
       color: var(--text-muted);
       text-transform: uppercase;
+      display: block;
       margin-top: 2px;
-    }
-
-    .header-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
     }
 
     .pill {
@@ -128,7 +107,6 @@
       box-shadow: 0 0 8px var(--blue-bright);
     }
 
-    /* Main Two-Column Workstation */
     .workspace {
       display: grid;
       grid-template-columns: 360px 1fr;
@@ -136,31 +114,27 @@
       min-height: calc(100vh - 63px);
     }
 
-    @media (max-width: 1024px) {
-      .workspace {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 960px) {
+      .workspace { grid-template-columns: 1fr; }
     }
 
-    /* Sidebar Controls */
     .sidebar {
       background: var(--bg-panel);
       border-right: 1px solid var(--border-subtle);
-      padding: 20px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
-      overflow-y: auto;
+      gap: 14px;
     }
 
     .control-group {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 8px;
-      padding: 14px;
+      padding: 13px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
     .group-header {
@@ -169,25 +143,17 @@
       align-items: center;
       font-family: var(--font-mono);
       font-size: 11px;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--text-muted);
     }
 
-    .group-header strong {
-      color: var(--white-pure);
-      font-weight: 600;
-    }
+    .group-header strong { color: var(--white-pure); font-weight: 600; }
 
-    /* Segmented Buttons */
     .segmented {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
-    }
-
-    .segmented.three {
       grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
     }
 
     .seg-btn {
@@ -203,10 +169,7 @@
       text-align: center;
     }
 
-    .seg-btn:hover {
-      border-color: var(--blue-bright);
-      color: var(--white-pure);
-    }
+    .seg-btn:hover { border-color: var(--blue-bright); color: var(--white-pure); }
 
     .seg-btn.active {
       background: linear-gradient(180deg, var(--blue-core), var(--blue-deep));
@@ -215,7 +178,7 @@
       box-shadow: 0 0 14px rgba(29, 78, 216, 0.45);
     }
 
-    select, input[type="text"], textarea {
+    select, input[type="password"], input[type="text"], textarea {
       width: 100%;
       background: var(--bg-void);
       border: 1px solid var(--border-subtle);
@@ -225,185 +188,25 @@
       font-size: 13px;
       padding: 9px 11px;
       outline: none;
-      transition: border-color 0.16s ease;
     }
 
-    select:focus, input[type="text"]:focus, textarea:focus {
-      border-color: var(--blue-bright);
-    }
+    select:focus, input:focus, textarea:focus { border-color: var(--blue-bright); }
 
-    /* Range Slider */
-    .slider-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    input[type="range"] {
-      flex: 1;
-      accent-color: var(--blue-bright);
-      cursor: pointer;
-    }
-
-    .mono-badge {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--white-pure);
-      background: var(--bg-void);
-      border: 1px solid var(--border-subtle);
-      padding: 3px 8px;
-      border-radius: 4px;
-      min-width: 48px;
-      text-align: center;
-    }
-
-    /* Reference Image Dropzone */
-    .dropzone {
-      border: 1px dashed rgba(59, 130, 246, 0.45);
-      border-radius: 6px;
-      background: var(--bg-void);
-      padding: 12px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.16s ease;
-      position: relative;
-    }
-
-    .dropzone:hover {
-      border-color: var(--white-pure);
-      background: rgba(15, 29, 58, 0.45);
-    }
-
-    .dropzone p {
-      font-size: 12px;
+    .helper-note {
+      font-size: 11px;
       color: var(--text-muted);
       line-height: 1.4;
     }
 
-    .dropzone span {
-      color: var(--white-pure);
-      font-weight: 600;
-      text-decoration: underline;
-    }
+    .helper-note a { color: var(--blue-bright); text-decoration: underline; }
 
-    .ref-preview-wrap {
-      display: none;
-      align-items: center;
-      gap: 10px;
-      margin-top: 8px;
-      background: var(--bg-void);
-      padding: 6px;
-      border-radius: 5px;
-      border: 1px solid var(--border-subtle);
-    }
-
-    .ref-preview-wrap img {
-      width: 46px;
-      height: 46px;
-      object-fit: cover;
-      border-radius: 4px;
-      border: 1px solid var(--white-soft);
-    }
-
-    .ref-info {
-      flex: 1;
-      text-align: left;
-      overflow: hidden;
-    }
-
-    .ref-info div {
-      font-size: 11px;
-      color: var(--white-pure);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .ref-info small {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      color: var(--blue-bright);
-    }
-
-    .btn-ghost-sm {
-      background: transparent;
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
-      font-size: 11px;
-      padding: 4px 8px;
-      border-radius: 4px;
-      cursor: pointer;
-    }
-
-    .btn-ghost-sm:hover {
-      color: var(--white-pure);
-      border-color: var(--white-pure);
-    }
-
-    /* Toggle Switch */
-    .toggle-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      color: var(--white-soft);
-    }
-
-    .switch {
-      position: relative;
-      width: 38px;
-      height: 20px;
-      display: inline-block;
-    }
-
-    .switch input {
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
-
-    .slider-round {
-      position: absolute;
-      inset: 0;
-      background-color: var(--bg-void);
-      border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .slider-round::before {
-      content: "";
-      position: absolute;
-      height: 14px;
-      width: 14px;
-      left: 2px;
-      bottom: 2px;
-      background-color: var(--text-muted);
-      border-radius: 50%;
-      transition: 0.2s;
-    }
-
-    .switch input:checked + .slider-round {
-      background-color: var(--blue-core);
-      border-color: var(--white-pure);
-    }
-
-    .switch input:checked + .slider-round::before {
-      transform: translateX(18px);
-      background-color: var(--white-pure);
-    }
-
-    /* Main Stage */
     .stage {
-      padding: 20px 24px;
+      padding: 18px 20px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
-    /* Prompt Deck */
     .prompt-deck {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
@@ -414,55 +217,32 @@
       gap: 10px;
     }
 
-    .prompt-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .preset-chips {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .preset-chips { display: flex; gap: 6px; flex-wrap: wrap; }
 
     .chip {
       font-family: var(--font-mono);
       font-size: 10px;
-      padding: 4px 8px;
+      padding: 5px 9px;
       border-radius: 4px;
       background: var(--bg-void);
       border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
+      color: var(--white-soft);
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
-    .chip:hover {
-      color: var(--white-pure);
-      border-color: var(--blue-bright);
-    }
+    .chip:hover { border-color: var(--blue-bright); color: var(--white-pure); }
 
     .prompt-input-row {
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 10px;
-      align-items: stretch;
     }
 
     @media (max-width: 680px) {
-      .prompt-input-row {
-        grid-template-columns: 1fr;
-      }
+      .prompt-input-row { grid-template-columns: 1fr; }
     }
 
-    textarea {
-      resize: vertical;
-      min-height: 64px;
-      line-height: 1.45;
-    }
+    textarea { resize: vertical; min-height: 76px; line-height: 1.45; }
 
     .btn-primary {
       background: linear-gradient(135deg, var(--white-pure) 0%, #dbeafe 100%);
@@ -470,29 +250,17 @@
       border: none;
       border-radius: 6px;
       padding: 0 22px;
-      min-height: 44px;
+      min-height: 46px;
       font-weight: 800;
       font-size: 13px;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       cursor: pointer;
-      transition: transform 0.12s ease, box-shadow 0.16s ease;
       box-shadow: 0 0 20px rgba(255, 255, 255, 0.22);
-      white-space: nowrap;
     }
 
-    .btn-primary:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 0 28px rgba(59, 130, 246, 0.55);
-    }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    .btn-primary:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    /* Cinema Monitor */
     .monitor-shell {
       background: #000000;
       border: 1px solid var(--border-strong);
@@ -507,7 +275,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 14px;
+      padding: 9px 14px;
       background: var(--bg-panel);
       border-bottom: 1px solid var(--border-subtle);
       font-family: var(--font-mono);
@@ -517,161 +285,104 @@
       gap: 8px;
     }
 
-    .monitor-bar strong {
-      color: var(--white-pure);
-    }
+    .monitor-bar strong { color: var(--white-pure); }
 
-    .canvas-container {
+    .viewport-stage {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      max-height: 520px;
-      background: #000000;
+      min-height: 260px;
+      max-height: 540px;
+      background: #03060d;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
     }
 
-    canvas#cinemaCanvas {
+    #outputVideo, #outputImage {
       width: 100%;
       height: 100%;
-      display: block;
+      object-fit: cover;
+      display: none;
     }
 
-    .hud-overlay {
-      position: absolute;
-      inset: 14px;
-      pointer-events: none;
+    .empty-state {
+      text-align: center;
+      padding: 24px;
+      max-width: 460px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: rgba(255, 255, 255, 0.82);
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+      gap: 8px;
     }
 
-    .hud-top, .hud-bottom {
-      display: flex;
-      justify-content: space-between;
+    .empty-state h2 {
+      font-size: 15px;
+      letter-spacing: 0.08em;
+      color: var(--white-pure);
+      text-transform: uppercase;
+    }
+
+    .empty-state p {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .loader-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(2, 4, 8, 0.84);
+      display: none;
+      flex-direction: column;
       align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 20px;
+      text-align: center;
+      z-index: 10;
     }
 
-    .rec-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(2, 4, 8, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 3px 8px;
-      border-radius: 3px;
-    }
-
-    .rec-dot {
-      width: 7px;
-      height: 7px;
+    .spinner {
+      width: 38px;
+      height: 38px;
+      border: 3px solid rgba(59, 130, 246, 0.25);
+      border-top-color: var(--white-pure);
       border-radius: 50%;
-      background: #ef4444;
-      animation: pulse 1.2s infinite;
+      animation: spin 0.9s linear infinite;
     }
 
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.25; }
-    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Timeline & Transport */
     .transport {
       padding: 12px 16px;
       background: var(--bg-panel);
       border-top: 1px solid var(--border-subtle);
       display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .scrubber-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .timecode {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--white-pure);
-      min-width: 96px;
-    }
-
-    .transport-actions {
-      display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-    }
-
-    .btn-group {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .btn-secondary {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      color: var(--white-pure);
-      padding: 8px 14px;
-      border-radius: 5px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--white-pure);
-      background: var(--bg-elevated);
     }
 
     .btn-export {
       background: var(--blue-core);
       border: 1px solid var(--blue-bright);
       color: var(--white-pure);
-      padding: 8px 14px;
+      padding: 8px 16px;
       border-radius: 5px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.15s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .btn-export:hover {
-      background: var(--blue-bright);
-    }
-
-    .btn-export:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    .progress-bar-wrap {
-      width: 100%;
-      height: 3px;
-      background: var(--bg-void);
-      overflow: hidden;
-      display: none;
-    }
-
-    .progress-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--blue-bright), var(--white-pure));
-      transition: width 0.1s linear;
+    .btn-export.disabled {
+      opacity: 0.4;
+      pointer-events: none;
     }
   </style>
 </head>
@@ -682,736 +393,365 @@
       <div class="brand-mark">VX</div>
       <div class="brand-title">
         <h1>VORTX AI</h1>
-        <span>VORTX STUDIO // PHOTOREALISTIC CINEMA WORKSTATION</span>
+        <span>PHOTOREALISTIC IMAX VIDEO &amp; FRAME ENGINE</span>
       </div>
     </div>
-    <div class="header-meta">
-      <div class="pill"><span class="status-dot"></span> IMAX 70MM ENGINE ONLINE</div>
-      <div class="pill" id="specSummary">FORMAT: IMAX 70MM • 18S • SUB-BASS ON</div>
-    </div>
+    <div class="pill"><span class="status-dot"></span> REAL DIFFUSION PIPELINE</div>
   </header>
 
   <main class="workspace">
-    <!-- Left Production Sidebar -->
     <aside class="sidebar">
 
-      <!-- Output Mode -->
+      <!-- Real AI Engine Selector -->
       <div class="control-group">
         <div class="group-header">
-          <span>Output Pipeline</span>
-          <strong id="modeLabel">15–20S SEQUENCE</strong>
+          <span>AI Generation Engine</span>
+          <strong>REAL MODELS</strong>
         </div>
-        <div class="segmented" id="modeSelector">
-          <button type="button" class="seg-btn active" data-mode="video">15–20s Video</button>
-          <button type="button" class="seg-btn" data-mode="image">4K Still Frame</button>
+        <select id="engineSelect">
+          <option value="hf-video">Hugging Face Video (Free Token — LTX-Video / Wan 2.2)</option>
+          <option value="fal-video">fal.ai Pro Video (Kling 3.0 Pro / Veo 3.1 / Wan 2.7)</option>
+          <option value="free-frame">Instant 4K Photorealistic Frame (No Token Required)</option>
+        </select>
+
+        <div id="modelWrap">
+          <select id="modelSelect"></select>
+        </div>
+
+        <div id="keyWrap">
+          <input type="password" id="apiKeyInput" placeholder="Paste your HF Token (hf_...) or fal.ai Key" />
+          <p class="helper-note" id="keyHelp">
+            Get a free token at <a href="https://huggingface.co/settings/tokens" target="_blank" rel="noopener">huggingface.co/settings/tokens</a> (enable <b>Make calls to Inference Providers</b>). Saved locally in your browser.
+          </p>
         </div>
       </div>
 
       <!-- Lens Format -->
       <div class="control-group">
         <div class="group-header">
-          <span>Optics &amp; Lens Format</span>
+          <span>Cinema Lens Format</span>
           <strong id="lensLabel">IMAX 70MM</strong>
         </div>
-        <div class="segmented three" id="lensSelector">
-          <button type="button" class="seg-btn active" data-lens="IMAX">IMAX</button>
-          <button type="button" class="seg-btn" data-lens="3D">3D Depth</button>
-          <button type="button" class="seg-btn" data-lens="2D">2D Flat</button>
+        <div class="segmented" id="lensSelector">
+          <button type="button" class="seg-btn active" data-lens="IMAX 70mm 1.43:1 film, ultra-sharp photorealistic">IMAX</button>
+          <button type="button" class="seg-btn" data-lens="3D stereoscopic cinema depth, volumetric foreground parallax">3D Depth</button>
+          <button type="button" class="seg-btn" data-lens="2D 35mm anamorphic widescreen film grain">2D Film</button>
         </div>
       </div>
 
-      <!-- Duration Control (15 - 20 Seconds) -->
-      <div class="control-group" id="durationGroup">
-        <div class="group-header">
-          <span>Sequence Duration</span>
-          <strong>15s – 20s LOCK</strong>
-        </div>
-        <div class="slider-row">
-          <input type="range" id="durationSlider" min="15" max="20" step="1" value="18" />
-          <span class="mono-badge" id="durationValue">18s</span>
-        </div>
-      </div>
-
-      <!-- Cinematic Camera Choreography -->
+      <!-- Camera Choreography -->
       <div class="control-group">
         <div class="group-header">
-          <span>Camera Choreography</span>
-          <strong>MOTION RIG</strong>
+          <span>Camera Motion</span>
+          <strong>DIRECTOR RIG</strong>
         </div>
         <select id="cameraRig">
-          <option value="aerial-charge">Aerial Front-Facing Charge &amp; Mid-Air Halt</option>
-          <option value="dramatic-orbit">Dramatic 360° Celestial Orbit</option>
-          <option value="fpv-battle">Unbroken First-Person Battle POV</option>
-          <option value="titan-ascend">Low-Angle Titan Ascent &amp; Push-In</option>
+          <option value="front-facing high-speed aerial charge straight toward camera with dramatic mid-air halt">Front-Facing Aerial Charge &amp; Halt</option>
+          <option value="unbroken first-person battle POV rushing through debris and lightning shockwaves">Unbroken First-Person Battle POV</option>
+          <option value="dramatic 360-degree orbital tracking shot around the central warrior">360° Celestial Orbit</option>
+          <option value="low-angle IMAX crane push-in with volumetric storm clouds and rim lighting">Low-Angle Titan Push-In</option>
         </select>
       </div>
 
-      <!-- Reference Image Upload -->
+      <!-- Aspect Ratio -->
       <div class="control-group">
         <div class="group-header">
-          <span>Character / Frame Reference</span>
-          <strong>CONSISTENCY</strong>
+          <span>Frame Aspect Ratio</span>
+          <strong>EXPORT</strong>
         </div>
-        <div class="dropzone" id="dropzone">
-          <p>Drop reference frame or <span>browse file</span><br/>Locks subject geometry &amp; palette</p>
-          <input type="file" id="refInput" accept="image/*" hidden />
-        </div>
-        <div class="ref-preview-wrap" id="refPreviewWrap">
-          <img id="refThumb" alt="Reference preview" />
-          <div class="ref-info">
-            <div id="refName">reference.png</div>
-            <small>SUBJECT LOCKED</small>
-          </div>
-          <button type="button" class="btn-ghost-sm" id="clearRefBtn">Clear</button>
-        </div>
-      </div>
-
-      <!-- Instrumental Sub-Bass Audio -->
-      <div class="control-group">
-        <div class="group-header">
-          <span>Sub-Bass Score Engine</span>
-          <strong>WEB AUDIO</strong>
-        </div>
-        <div class="toggle-row">
-          <span>Instrumental Sub-Bass BGM</span>
-          <label class="switch">
-            <input type="checkbox" id="audioToggle" checked />
-            <span class="slider-round"></span>
-          </label>
-        </div>
-        <select id="audioPreset">
-          <option value="war-pulse">55Hz Sub-Bass War Pulse (Instrumental)</option>
-          <option value="cosmic-drone">Anant Lok Deep Horizon Drone</option>
-          <option value="vajra-impact">Vajra Lightning Sub-Drop</option>
+        <select id="aspectSelect">
+          <option value="16:9">16:9 Widescreen Cinema (1280×720)</option>
+          <option value="9:16">9:16 Vertical Shorts (720×1280)</option>
         </select>
       </div>
 
     </aside>
 
-    <!-- Main Viewport & Prompt Stage -->
     <section class="stage">
-
-      <!-- Prompt Console -->
       <div class="prompt-deck">
-        <div class="prompt-top">
-          <div class="group-header"><span>Director Scene Prompt</span></div>
-          <div class="preset-chips">
-            <button type="button" class="chip" data-prompt="Photorealistic IMAX 70mm front-facing aerial charge through storm clouds, golden lightning arcs, volumetric dust, dramatic chiaroscuro rim lighting, ultra-detailed film grain">Aerial Storm Charge</button>
-            <button type="button" class="chip" data-prompt="Unbroken first-person POV across an ancient cosmic battlefield, deep obsidian sky, sapphire energy shockwaves, 70mm anamorphic lens flare, photorealistic">First-Person Battle POV</button>
-            <button type="button" class="chip" data-prompt="Dramatic 360-degree orbital shot around an armored celestial warrior suspended mid-air above dark-blue nebulae, crisp white highlights, IMAX 1.43:1">360° Celestial Orbit</button>
-          </div>
+        <div class="group-header">
+          <span>Scene Prompt (Auto-Enhanced for Photorealism)</span>
         </div>
+        <div class="preset-chips">
+          <button type="button" class="chip" data-prompt="Armored celestial storm warrior riding a massive four-tusked white Airavata elephant flying mid-air through dark thunderclouds, golden vajra lightning bolts, epic mythological war cinema">Storm Warrior &amp; White Elephant</button>
+          <button type="button" class="chip" data-prompt="Ancient Indian warrior king in obsidian and gold armor standing on a cliff edge overlooking a burning cosmic battlefield at twilight, embers flying, hyper-realistic live action movie still">Mythological War King</button>
+          <button type="button" class="chip" data-prompt="Futuristic black and dark-blue armored titan descending from orbit through hyper-realistic storm clouds with sonic boom shockwaves, Christopher Nolan IMAX cinematography">Orbital Titan Descent</button>
+        </div>
+
         <div class="prompt-input-row">
-          <textarea id="promptInput" placeholder="Describe your photorealistic IMAX sequence (e.g., unbroken 18-second front-facing aerial charge through dark blue storm clouds with sub-bass lightning impacts)...">Photorealistic IMAX 70mm front-facing aerial charge through dark-blue storm clouds, crisp white lightning shockwaves, volumetric atmosphere, 24fps cinema grain</textarea>
-          <button type="button" class="btn-primary" id="renderBtn">Generate Sequence</button>
+          <textarea id="promptInput" placeholder="Describe your exact scene in detail (subject, armor, lighting, weather, action)...">Armored celestial storm warrior riding a massive four-tusked white Airavata elephant flying mid-air through dark thunderclouds, golden vajra lightning bolts, epic mythological war cinema, live-action photorealistic</textarea>
+          <button type="button" class="btn-primary" id="generateBtn">Generate Real AI</button>
         </div>
       </div>
 
-      <!-- Cinema Viewport -->
       <div class="monitor-shell">
         <div class="monitor-bar">
-          <div>VIEWPORT: <strong id="viewportSpec">1920×1080 • IMAX 70MM</strong></div>
-          <div id="renderStatus">READY — PRESS GENERATE OR PLAY</div>
+          <div>OUTPUT: <strong id="outputModeBadge">REAL AI VIDEO (.MP4)</strong></div>
+          <div id="statusText">READY — SELECT ENGINE &amp; CLICK GENERATE</div>
         </div>
 
-        <div class="progress-bar-wrap" id="progressWrap">
-          <div class="progress-bar-fill" id="progressFill"></div>
-        </div>
+        <div class="viewport-stage">
+          <div class="empty-state" id="emptyState">
+            <h2>VORTX AI Cinema Viewport</h2>
+            <p>Select <b>Instant 4K Photorealistic Frame</b> to render a real movie frame immediately, or paste a free <b>Hugging Face</b> / <b>fal.ai</b> key on the left to generate real AI <code>.MP4</code> videos.</p>
+          </div>
 
-        <div class="canvas-container">
-          <canvas id="cinemaCanvas" width="1280" height="720"></canvas>
-          <div class="hud-overlay">
-            <div class="hud-top">
-              <div class="rec-badge"><span class="rec-dot"></span> <span id="hudLens">IMAX 70MM</span></div>
-              <div id="hudRig">RIG: AERIAL-CHARGE</div>
-            </div>
-            <div class="hud-bottom">
-              <div id="hudPromptTag">VORTX AI // PHOTOREALISTIC PIPELINE</div>
-              <div id="hudAudioTag">SUB-BASS: ACTIVE</div>
-            </div>
+          <video id="outputVideo" controls autoplay loop playsinline></video>
+          <img id="outputImage" alt="Generated Photorealistic Frame" />
+
+          <div class="loader-overlay" id="loaderOverlay">
+            <div class="spinner"></div>
+            <strong id="loaderTitle">RENDERING PHOTOREALISTIC AI SEQUENCE...</strong>
+            <span class="helper-note" id="loaderSub">Real diffusion video generation typically takes 25–60 seconds.</span>
           </div>
         </div>
 
         <div class="transport">
-          <div class="scrubber-row">
-            <button type="button" class="btn-secondary" id="playPauseBtn">▶ Play</button>
-            <input type="range" id="timelineScrubber" min="0" max="18" step="0.05" value="0" />
-            <div class="timecode" id="timecodeDisplay">00.0s / 18.0s</div>
-          </div>
-
-          <div class="transport-actions">
-            <div class="btn-group">
-              <button type="button" class="btn-secondary" id="toggleHudBtn">Toggle HUD Guides</button>
-            </div>
-            <div class="btn-group">
-              <button type="button" class="btn-secondary" id="exportPngBtn">Export .PNG Still</button>
-              <button type="button" class="btn-export" id="exportWebmBtn">Export .WEBM Video</button>
-            </div>
-          </div>
+          <span class="helper-note" id="finalPromptPreview">Lens &amp; camera rig tags are automatically fused into your prompt.</span>
+          <a id="downloadBtn" class="btn-export disabled" download="vortx-ai-output.mp4">Download Master File</a>
         </div>
       </div>
-
     </section>
   </main>
 
   <script>
     (() => {
-      // State
-      const state = {
-        mode: 'video',
-        lens: 'IMAX',
-        duration: 18,
-        rig: 'aerial-charge',
-        audioEnabled: true,
-        audioPreset: 'war-pulse',
-        prompt: document.getElementById('promptInput').value,
-        refImage: null,
-        isPlaying: false,
-        currentTime: 0,
-        lastFrameTs: null,
-        showHud: true,
-        seed: 42
+      const engineSelect = document.getElementById('engineSelect');
+      const modelSelect = document.getElementById('modelSelect');
+      const modelWrap = document.getElementById('modelWrap');
+      const keyWrap = document.getElementById('keyWrap');
+      const apiKeyInput = document.getElementById('apiKeyInput');
+      const keyHelp = document.getElementById('keyHelp');
+      const cameraRig = document.getElementById('cameraRig');
+      const aspectSelect = document.getElementById('aspectSelect');
+      const promptInput = document.getElementById('promptInput');
+      const generateBtn = document.getElementById('generateBtn');
+      const statusText = document.getElementById('statusText');
+      const outputModeBadge = document.getElementById('outputModeBadge');
+      const emptyState = document.getElementById('emptyState');
+      const outputVideo = document.getElementById('outputVideo');
+      const outputImage = document.getElementById('outputImage');
+      const loaderOverlay = document.getElementById('loaderOverlay');
+      const loaderTitle = document.getElementById('loaderTitle');
+      const loaderSub = document.getElementById('loaderSub');
+      const downloadBtn = document.getElementById('downloadBtn');
+
+      let selectedLensPrompt = 'IMAX 70mm 1.43:1 film, ultra-sharp photorealistic';
+
+      const MODELS = {
+        'hf-video': [
+          { id: 'Lightricks/LTX-Video-0.9.8-13B-distilled', label: 'LTX-Video 13B Distilled (Fast AI Video)' },
+          { id: 'Wan-AI/Wan2.2-TI2V-5B', label: 'Wan 2.2 5B (High-Fidelity AI Video)' }
+        ],
+        'fal-video': [
+          { id: 'fal-ai/kling-video/v3/pro/text-to-video', label: 'Kling 3.0 Pro (Cinema + Audio)' },
+          { id: 'fal-ai/veo3.1', label: 'Google Veo 3.1 (Top Photorealism + Audio)' },
+          { id: 'fal-ai/wan/v2.7/text-to-video', label: 'Alibaba Wan 2.7 (Smooth Motion)' }
+        ]
       };
 
-      // DOM Elements
-      const canvas = document.getElementById('cinemaCanvas');
-      const ctx = canvas.getContext('2d');
-      const durationSlider = document.getElementById('durationSlider');
-      const durationValue = document.getElementById('durationValue');
-      const durationGroup = document.getElementById('durationGroup');
-      const cameraRig = document.getElementById('cameraRig');
-      const audioToggle = document.getElementById('audioToggle');
-      const audioPreset = document.getElementById('audioPreset');
-      const promptInput = document.getElementById('promptInput');
-      const renderBtn = document.getElementById('renderBtn');
-      const playPauseBtn = document.getElementById('playPauseBtn');
-      const timelineScrubber = document.getElementById('timelineScrubber');
-      const timecodeDisplay = document.getElementById('timecodeDisplay');
-      const renderStatus = document.getElementById('renderStatus');
-      const specSummary = document.getElementById('specSummary');
-      const viewportSpec = document.getElementById('viewportSpec');
-      const hudLens = document.getElementById('hudLens');
-      const hudRig = document.getElementById('hudRig');
-      const hudAudioTag = document.getElementById('hudAudioTag');
-      const hudOverlay = document.querySelector('.hud-overlay');
-      const progressWrap = document.getElementById('progressWrap');
-      const progressFill = document.getElementById('progressFill');
+      function syncEngineUI() {
+        const eng = engineSelect.value;
+        apiKeyInput.value = localStorage.getItem('vortx_key_' + eng) || '';
 
-      // Reference Image Upload
-      const dropzone = document.getElementById('dropzone');
-      const refInput = document.getElementById('refInput');
-      const refPreviewWrap = document.getElementById('refPreviewWrap');
-      const refThumb = document.getElementById('refThumb');
-      const refName = document.getElementById('refName');
-      const clearRefBtn = document.getElementById('clearRefBtn');
-
-      dropzone.addEventListener('click', () => refInput.click());
-      dropzone.addEventListener('dragover', (e) => {
-        e.preventDefault();
-        dropzone.style.borderColor = '#ffffff';
-      });
-      dropzone.addEventListener('dragleave', () => {
-        dropzone.style.borderColor = 'rgba(59, 130, 246, 0.45)';
-      });
-      dropzone.addEventListener('drop', (e) => {
-        e.preventDefault();
-        dropzone.style.borderColor = 'rgba(59, 130, 246, 0.45)';
-        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-          loadReferenceFile(e.dataTransfer.files[0]);
-        }
-      });
-      refInput.addEventListener('change', (e) => {
-        if (e.target.files && e.target.files[0]) {
-          loadReferenceFile(e.target.files[0]);
-        }
-      });
-      clearRefBtn.addEventListener('click', () => {
-        state.refImage = null;
-        refInput.value = '';
-        refPreviewWrap.style.display = 'none';
-        drawScene(state.currentTime);
-      });
-
-      function loadReferenceFile(file) {
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const img = new Image();
-          img.onload = () => {
-            state.refImage = img;
-            refThumb.src = ev.target.result;
-            refName.textContent = file.name;
-            refPreviewWrap.style.display = 'flex';
-            drawScene(state.currentTime);
-          };
-          img.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
-      }
-
-      // Web Audio Sub-Bass Synthesizer
-      let audioCtx = null;
-      let subOsc = null;
-      let subGain = null;
-      let pulseInterval = null;
-      let mediaDest = null;
-
-      function startSubBass() {
-        if (!state.audioEnabled || state.mode !== 'video') return;
-        stopSubBass();
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (!audioCtx) {
-          audioCtx = new AudioContext();
-        }
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume();
-        }
-
-        mediaDest = audioCtx.createMediaStreamDestination();
-        subOsc = audioCtx.createOscillator();
-        const filter = audioCtx.createBiquadFilter();
-        subGain = audioCtx.createGain();
-
-        const baseFreq = state.audioPreset === 'cosmic-drone' ? 46 : state.audioPreset === 'vajra-impact' ? 62 : 55;
-        subOsc.type = state.audioPreset === 'cosmic-drone' ? 'triangle' : 'sine';
-        subOsc.frequency.setValueAtTime(baseFreq, audioCtx.currentTime);
-
-        filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(140, audioCtx.currentTime);
-
-        subGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-        subGain.gain.exponentialRampToValueAtTime(0.26, audioCtx.currentTime + 0.35);
-
-        subOsc.connect(filter);
-        filter.connect(subGain);
-        subGain.connect(audioCtx.destination);
-        subGain.connect(mediaDest);
-        subOsc.start();
-
-        // Rhythmic cinematic sub-pulse
-        pulseInterval = setInterval(() => {
-          if (!audioCtx || !subGain || !state.isPlaying) return;
-          const now = audioCtx.currentTime;
-          subGain.gain.cancelScheduledValues(now);
-          subGain.gain.setValueAtTime(0.32, now);
-          subGain.gain.exponentialRampToValueAtTime(0.11, now + 0.55);
-        }, 750);
-      }
-
-      function stopSubBass() {
-        if (pulseInterval) {
-          clearInterval(pulseInterval);
-          pulseInterval = null;
-        }
-        if (subOsc) {
-          try { subOsc.stop(); subOsc.disconnect(); } catch (_) {}
-          subOsc = null;
-        }
-      }
-
-      // Procedural Particle Field for Photorealistic Depth
-      const particles = Array.from({ length: 140 }, (_, i) => ({
-        x: ((i * 73) % 1000) / 1000 - 0.5,
-        y: ((i * 137) % 1000) / 1000 - 0.5,
-        z: ((i * 293) % 1000) / 1000 + 0.05,
-        size: (i % 3) + 1.2
-      }));
-
-      function hashPrompt(str) {
-        let h = 2166136261;
-        for (let i = 0; i < str.length; i++) {
-          h ^= str.charCodeAt(i);
-          h = Math.imul(h, 16777619);
-        }
-        return Math.abs(h);
-      }
-
-      // Render Frame on Canvas
-      function drawScene(t) {
-        const w = canvas.width;
-        const h = canvas.height;
-        const progress = state.mode === 'image' ? 0.42 : Math.min(1, Math.max(0, t / state.duration));
-        const seedOffset = (state.seed % 100) * 0.01;
-
-        ctx.clearRect(0, 0, w, h);
-
-        // 1. Deep Obsidian & Dark-Blue Atmospheric Sky
-        const bgGrad = ctx.createRadialGradient(
-          w * (0.5 + Math.sin(progress * Math.PI * 2 + seedOffset) * 0.08),
-          h * 0.42,
-          40,
-          w * 0.5,
-          h * 0.5,
-          w * 0.78
-        );
-        bgGrad.addColorStop(0, '#102a5c');
-        bgGrad.addColorStop(0.45, '#061126');
-        bgGrad.addColorStop(1, '#010205');
-        ctx.fillStyle = bgGrad;
-        ctx.fillRect(0, 0, w, h);
-
-        // 2. Camera Choreography Transform
-        ctx.save();
-        let zoom = 1;
-        let panX = 0;
-        let panY = 0;
-        let tilt = 0;
-
-        if (state.rig === 'aerial-charge') {
-          // Fast forward charge then dramatic mid-air halt at 80%
-          const chargeCurve = progress < 0.8 ? (progress / 0.8) : 1 + Math.sin((progress - 0.8) * 15) * 0.012;
-          zoom = 1 + chargeCurve * 0.55;
-          panY = Math.sin(progress * 18) * (progress < 0.8 ? 5 : 1);
-        } else if (state.rig === 'dramatic-orbit') {
-          zoom = 1.15 + Math.sin(progress * Math.PI) * 0.18;
-          panX = Math.cos(progress * Math.PI * 2) * 70;
-          tilt = Math.sin(progress * Math.PI * 2) * 0.03;
-        } else if (state.rig === 'fpv-battle') {
-          zoom = 1.08 + progress * 0.42;
-          panX = Math.sin(progress * 12) * 26;
-          panY = Math.cos(progress * 16) * 14;
-          tilt = Math.sin(progress * 10) * 0.04;
-        } else if (state.rig === 'titan-ascend') {
-          zoom = 1.25 - progress * 0.18;
-          panY = 55 - progress * 110;
-        }
-
-        ctx.translate(w / 2 + panX, h / 2 + panY);
-        ctx.rotate(tilt);
-        ctx.scale(zoom, zoom);
-        ctx.translate(-w / 2, -h / 2);
-
-        // 3. Volumetric Storm Clouds / Nebula Layers
-        for (let i = 0; i < 6; i++) {
-          const cx = w * (0.2 + i * 0.13) + Math.sin(progress * 3 + i) * 45;
-          const cy = h * (0.32 + (i % 3) * 0.14);
-          const radius = 190 + i * 28;
-          const cloud = ctx.createRadialGradient(cx, cy, 10, cx, cy, radius);
-          cloud.addColorStop(0, 'rgba(59, 130, 246, 0.16)');
-          cloud.addColorStop(0.55, 'rgba(13, 37, 76, 0.12)');
-          cloud.addColorStop(1, 'rgba(2, 4, 8, 0)');
-          ctx.fillStyle = cloud;
-          ctx.beginPath();
-          ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        // 4. Reference Image Compositing OR Central Celestial Core
-        if (state.refImage) {
-          const aspect = state.refImage.width / state.refImage.height;
-          const drawH = h * 0.68;
-          const drawW = drawH * aspect;
-          ctx.save();
-          ctx.shadowColor = 'rgba(59, 130, 246, 0.75)';
-          ctx.shadowBlur = 36;
-          ctx.drawImage(state.refImage, (w - drawW) / 2, (h - drawH) / 2, drawW, drawH);
-          ctx.restore();
+        if (eng === 'free-frame') {
+          modelWrap.style.display = 'none';
+          keyWrap.style.display = 'none';
+          outputModeBadge.textContent = 'PHOTOREALISTIC 4K STILL (.PNG)';
+          generateBtn.textContent = 'Generate 4K Frame';
         } else {
-          // Iconic White & Blue Energy Core / Horizon Silhouette
-          const corePulse = 1 + Math.sin(progress * Math.PI * 6) * 0.08;
-          const coreGrad = ctx.createRadialGradient(w / 2, h * 0.46, 6, w / 2, h * 0.46, 170 * corePulse);
-          coreGrad.addColorStop(0, 'rgba(255, 255, 255, 0.96)');
-          coreGrad.addColorStop(0.22, 'rgba(147, 197, 253, 0.68)');
-          coreGrad.addColorStop(0.55, 'rgba(29, 78, 216, 0.25)');
-          coreGrad.addColorStop(1, 'rgba(2, 4, 8, 0)');
-          ctx.fillStyle = coreGrad;
-          ctx.beginPath();
-          ctx.arc(w / 2, h * 0.46, 170 * corePulse, 0, Math.PI * 2);
-          ctx.fill();
+          modelWrap.style.display = 'block';
+          keyWrap.style.display = 'block';
+          modelSelect.innerHTML = MODELS[eng]
+            .map((m) => `<option value="${m.id}">${m.label}</option>`)
+            .join('');
+          outputModeBadge.textContent = 'REAL AI VIDEO (.MP4)';
+          generateBtn.textContent = 'Generate Real Video';
 
-          // Anamorphic Horizontal Flare
-          const flare = ctx.createLinearGradient(w * 0.12, h * 0.46, w * 0.88, h * 0.46);
-          flare.addColorStop(0, 'rgba(59, 130, 246, 0)');
-          flare.addColorStop(0.5, 'rgba(255, 255, 255, 0.55)');
-          flare.addColorStop(1, 'rgba(59, 130, 246, 0)');
-          ctx.fillStyle = flare;
-          ctx.fillRect(w * 0.12, h * 0.457, w * 0.76, 4);
-        }
-
-        // 5. High-Velocity Depth Particles
-        for (const p of particles) {
-          const z = ((p.z - progress * 1.4) % 1 + 1) % 1 + 0.06;
-          const sx = w / 2 + (p.x / z) * (w * 0.55);
-          const sy = h / 2 + (p.y / z) * (h * 0.55);
-          if (sx < 0 || sx > w || sy < 0 || sy > h) continue;
-          const alpha = Math.min(0.9, (1 - z) * 0.95);
-          ctx.fillStyle = p.size > 2.5 ? `rgba(255,255,255,${alpha})` : `rgba(96,165,250,${alpha})`;
-          ctx.beginPath();
-          ctx.arc(sx, sy, (p.size / z) * 0.45, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        ctx.restore();
-
-        // 6. 3D Stereoscopic Chromatic Shift Overlay (when 3D lens selected)
-        if (state.lens === '3D') {
-          ctx.save();
-          ctx.globalCompositeOperation = 'screen';
-          ctx.strokeStyle = 'rgba(59, 130, 246, 0.35)';
-          ctx.lineWidth = 3;
-          ctx.strokeRect(18, 18, w - 36, h - 36);
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
-          ctx.strokeRect(24, 18, w - 36, h - 36);
-          ctx.restore();
-        }
-
-        // 7. Lens Aspect Framing (IMAX 1.43:1 Pillar Guides vs 2D Widescreen Letterbox)
-        if (state.lens === 'IMAX') {
-          // Subtle 1.43:1 IMAX safe-frame boundary markers
-          const imaxW = h * 1.43;
-          const margin = (w - imaxW) / 2;
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
-          ctx.lineWidth = 1;
-          ctx.strokeRect(margin, 8, imaxW, h - 16);
-        } else if (state.lens === '2D') {
-          // 2.39:1 Anamorphic Cinema Bars
-          const barH = h * 0.11;
-          ctx.fillStyle = '#000000';
-          ctx.fillRect(0, 0, w, barH);
-          ctx.fillRect(0, h - barH, w, barH);
-        }
-
-        // 8. Live Sub-Bass Waveform Bar at Bottom Edge
-        if (state.audioEnabled && state.mode === 'video') {
-          const bars = 48;
-          const barW = (w * 0.36) / bars;
-          const startX = (w - bars * barW) / 2;
-          for (let i = 0; i < bars; i++) {
-            const amp = state.isPlaying
-              ? (Math.sin(t * 9 + i * 0.55) * 0.5 + 0.5) * 18 + 3
-              : 3;
-            ctx.fillStyle = i % 2 === 0 ? 'rgba(255, 255, 255, 0.65)' : 'rgba(59, 130, 246, 0.75)';
-            ctx.fillRect(startX + i * barW, h - 12 - amp, barW - 2, amp);
+          if (eng === 'hf-video') {
+            apiKeyInput.placeholder = 'Paste Hugging Face Token (hf_...)';
+            keyHelp.innerHTML = 'Free token from <a href="https://huggingface.co/settings/tokens" target="_blank" rel="noopener">huggingface.co/settings/tokens</a> with <b>Inference Providers</b> permission.';
+          } else {
+            apiKeyInput.placeholder = 'Paste fal.ai API Key (key_id:key_secret)';
+            keyHelp.innerHTML = 'Get an API key at <a href="https://fal.ai/dashboard/keys" target="_blank" rel="noopener">fal.ai/dashboard/keys</a> for Kling 3.0 Pro &amp; Veo 3.1.';
           }
         }
       }
 
-      // Animation Loop
-      function tick(ts) {
-        if (!state.isPlaying) return;
-        if (!state.lastFrameTs) state.lastFrameTs = ts;
-        const dt = (ts - state.lastFrameTs) / 1000;
-        state.lastFrameTs = ts;
-
-        state.currentTime += dt;
-        if (state.currentTime >= state.duration) {
-          state.currentTime = state.duration;
-          pausePlayback();
-        }
-        updateTimeUI();
-        drawScene(state.currentTime);
-        if (state.isPlaying) requestAnimationFrame(tick);
-      }
-
-      function startPlayback() {
-        if (state.mode === 'image') {
-          drawScene(0.42);
-          return;
-        }
-        if (state.currentTime >= state.duration) {
-          state.currentTime = 0;
-        }
-        state.isPlaying = true;
-        state.lastFrameTs = null;
-        playPauseBtn.textContent = '❚❚ Pause';
-        startSubBass();
-        requestAnimationFrame(tick);
-      }
-
-      function pausePlayback() {
-        state.isPlaying = false;
-        state.lastFrameTs = null;
-        playPauseBtn.textContent = '▶ Play';
-        stopSubBass();
-      }
-
-      function updateTimeUI() {
-        timelineScrubber.max = state.duration;
-        timelineScrubber.value = state.currentTime;
-        timecodeDisplay.textContent = `${state.currentTime.toFixed(1)}s / ${state.duration.toFixed(1)}s`;
-      }
-
-      function syncSpecBadges() {
-        const audioTxt = state.audioEnabled ? 'SUB-BASS ON' : 'MUTED';
-        const durTxt = state.mode === 'video' ? `${state.duration}S` : '4K STILL';
-        specSummary.textContent = `FORMAT: ${state.lens} • ${durTxt} • ${audioTxt}`;
-        viewportSpec.textContent = `1920×1080 • ${state.lens} 70MM`;
-        hudLens.textContent = `${state.lens} 70MM`;
-        hudRig.textContent = `RIG: ${state.rig.toUpperCase()}`;
-        hudAudioTag.textContent = `SUB-BASS: ${state.audioEnabled ? 'ACTIVE' : 'OFF'}`;
-      }
-
-      // Event Bindings
-      document.querySelectorAll('#modeSelector .seg-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('#modeSelector .seg-btn').forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          state.mode = btn.dataset.mode;
-          document.getElementById('modeLabel').textContent = state.mode === 'video' ? '15–20S SEQUENCE' : '4K STILL FRAME';
-          durationGroup.style.opacity = state.mode === 'video' ? '1' : '0.45';
-          renderBtn.textContent = state.mode === 'video' ? 'Generate Sequence' : 'Generate 4K Frame';
-          pausePlayback();
-          syncSpecBadges();
-          drawScene(state.currentTime);
-        });
+      apiKeyInput.addEventListener('input', () => {
+        localStorage.setItem('vortx_key_' + engineSelect.value, apiKeyInput.value.trim());
       });
+
+      engineSelect.addEventListener('change', syncEngineUI);
 
       document.querySelectorAll('#lensSelector .seg-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('#lensSelector .seg-btn').forEach((b) => b.classList.remove('active'));
           btn.classList.add('active');
-          state.lens = btn.dataset.lens;
-          document.getElementById('lensLabel').textContent = `${state.lens} 70MM`;
-          syncSpecBadges();
-          drawScene(state.currentTime);
+          selectedLensPrompt = btn.dataset.lens;
+          document.getElementById('lensLabel').textContent = btn.textContent.toUpperCase();
         });
-      });
-
-      durationSlider.addEventListener('input', () => {
-        state.duration = parseInt(durationSlider.value, 10);
-        durationValue.textContent = `${state.duration}s`;
-        if (state.currentTime > state.duration) state.currentTime = 0;
-        updateTimeUI();
-        syncSpecBadges();
-      });
-
-      cameraRig.addEventListener('change', () => {
-        state.rig = cameraRig.value;
-        syncSpecBadges();
-        drawScene(state.currentTime);
-      });
-
-      audioToggle.addEventListener('change', () => {
-        state.audioEnabled = audioToggle.checked;
-        if (!state.audioEnabled) stopSubBass();
-        else if (state.isPlaying) startSubBass();
-        syncSpecBadges();
-        drawScene(state.currentTime);
-      });
-
-      audioPreset.addEventListener('change', () => {
-        state.audioPreset = audioPreset.value;
-        if (state.isPlaying) startSubBass();
       });
 
       document.querySelectorAll('.chip').forEach((chip) => {
         chip.addEventListener('click', () => {
           promptInput.value = chip.dataset.prompt;
-          state.prompt = chip.dataset.prompt;
         });
       });
 
-      playPauseBtn.addEventListener('click', () => {
-        if (state.isPlaying) pausePlayback();
-        else startPlayback();
-      });
+      function buildCinemaPrompt() {
+        const raw = promptInput.value.trim();
+        const rig = cameraRig.value;
+        return `${raw}, ${rig}, ${selectedLensPrompt}, photorealistic live-action cinema, dramatic volumetric lighting, 8k detail, no cartoon, no CGI look`;
+      }
 
-      timelineScrubber.addEventListener('input', () => {
-        state.currentTime = parseFloat(timelineScrubber.value);
-        updateTimeUI();
-        drawScene(state.currentTime);
-      });
+      function showMedia(type, url, filename) {
+        emptyState.style.display = 'none';
+        if (type === 'video') {
+          outputImage.style.display = 'none';
+          outputVideo.src = url;
+          outputVideo.style.display = 'block';
+          outputVideo.play().catch(() => {});
+        } else {
+          outputVideo.pause();
+          outputVideo.style.display = 'none';
+          outputImage.src = url;
+          outputImage.style.display = 'block';
+        }
+        downloadBtn.href = url;
+        downloadBtn.download = filename;
+        downloadBtn.classList.remove('disabled');
+      }
 
-      document.getElementById('toggleHudBtn').addEventListener('click', () => {
-        state.showHud = !state.showHud;
-        hudOverlay.style.display = state.showHud ? 'flex' : 'none';
-      });
+      async function generateHuggingFaceVideo(fullPrompt, token, modelId) {
+        loaderTitle.textContent = `GENERATING VIDEO VIA ${modelId.split('/')[1]}...`;
+        loaderSub.textContent = 'Running real text-to-video diffusion on Hugging Face Inference...';
 
-      // Generate Sequence Action
-      renderBtn.addEventListener('click', () => {
-        pausePlayback();
-        state.prompt = promptInput.value.trim();
-        state.seed = hashPrompt(state.prompt || 'VORTX');
-        renderBtn.disabled = true;
-        progressWrap.style.display = 'block';
-        progressFill.style.width = '0%';
-        renderStatus.textContent = `RENDERING ${state.lens} PIPELINE...`;
+        const resp = await fetch(`https://router.huggingface.co/hf-inference/models/${modelId}`, {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            inputs: fullPrompt,
+            parameters: {
+              negative_prompt: 'blurry, cartoon, low quality, distorted, watermark, text, static dot'
+            }
+          })
+        });
 
-        let pct = 0;
-        const sim = setInterval(() => {
-          pct += 14;
-          progressFill.style.width = `${Math.min(100, pct)}%`;
-          if (pct >= 100) {
-            clearInterval(sim);
-            progressWrap.style.display = 'none';
-            renderBtn.disabled = false;
-            state.currentTime = 0;
-            updateTimeUI();
-            renderStatus.textContent = state.mode === 'video'
-              ? `COMPLETE — ${state.duration}S ${state.lens} MASTER READY`
-              : `COMPLETE — 4K ${state.lens} STILL READY`;
-            drawScene(0);
-            if (state.mode === 'video') startPlayback();
-          }
-        }, 70);
-      });
+        if (!resp.ok) {
+          const errText = await resp.text();
+          throw new Error(`Hugging Face Error (${resp.status}): ${errText.slice(0, 160)}`);
+        }
 
-      // Export .PNG Still Frame
-      document.getElementById('exportPngBtn').addEventListener('click', () => {
-        drawScene(state.currentTime);
-        const link = document.createElement('a');
-        link.download = `vortx-ai-${state.lens.toLowerCase()}-frame.png`;
-        link.href = canvas.toDataURL('image/png');
-        link.click();
-        renderStatus.textContent = 'EXPORTED .PNG MASTER FRAME';
-      });
+        const videoBlob = await resp.blob();
+        const blobUrl = URL.createObjectURL(videoBlob);
+        showMedia('video', blobUrl, 'vortx-ai-cinema.mp4');
+      }
 
-      // Export .WEBM Video Sequence (Real-time MediaRecorder capture)
-      document.getElementById('exportWebmBtn').addEventListener('click', () => {
-        if (typeof MediaRecorder === 'undefined') {
-          renderStatus.textContent = 'WEBM RECORDING NOT SUPPORTED IN THIS BROWSER';
+      async function generateFalVideo(fullPrompt, apiKey, endpointId) {
+        loaderTitle.textContent = `SUBMITTING TO ${endpointId.split('/')[1].toUpperCase()}...`;
+        loaderSub.textContent = 'Queued on fal.ai GPU cluster. Rendering 1080p cinema sequence...';
+
+        const submitResp = await fetch(`https://queue.fal.run/${endpointId}`, {
+          method: 'POST',
+          headers: {
+            'Authorization': `Key ${apiKey}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            prompt: fullPrompt,
+            aspect_ratio: aspectSelect.value
+          })
+        });
+
+        if (!submitResp.ok) {
+          const errText = await submitResp.text();
+          throw new Error(`fal.ai Error (${submitResp.status}): ${errText.slice(0, 160)}`);
+        }
+
+        const queueData = await submitResp.json();
+        const statusUrl = queueData.status_url;
+        const responseUrl = queueData.response_url;
+
+        while (true) {
+          await new Promise((r) => setTimeout(r, 3000));
+          const stResp = await fetch(statusUrl, {
+            headers: { 'Authorization': `Key ${apiKey}` }
+          });
+          const st = await stResp.json();
+          loaderSub.textContent = `GPU Status: ${st.status} — Please keep this tab open...`;
+
+          if (st.status === 'COMPLETED') break;
+          if (st.status === 'FAILED') throw new Error('Video generation failed on GPU worker.');
+        }
+
+        const resResp = await fetch(responseUrl, {
+          headers: { 'Authorization': `Key ${apiKey}` }
+        });
+        const finalData = await resResp.json();
+        const videoUrl = finalData?.video?.url || finalData?.data?.video?.url;
+        if (!videoUrl) throw new Error('No video URL returned in response.');
+
+        showMedia('video', videoUrl, 'vortx-ai-pro.mp4');
+      }
+
+      async function generateFreePhotorealisticFrame(fullPrompt) {
+        loaderTitle.textContent = 'RENDERING PHOTOREALISTIC 4K FRAME...';
+        loaderSub.textContent = 'Synthesizing IMAX 70mm live-action visual keyframe...';
+
+        const isPortrait = aspectSelect.value === '9:16';
+        const w = isPortrait ? 720 : 1280;
+        const h = isPortrait ? 1280 : 720;
+        const seed = Math.floor(Math.random() * 999999);
+        const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(fullPrompt)}?width=${w}&height=${h}&model=flux&nologo=true&seed=${seed}`;
+
+        await new Promise((resolve, reject) => {
+          const img = new Image();
+          img.crossOrigin = 'anonymous';
+          img.onload = () => resolve();
+          img.onerror = () => reject(new Error('Image server busy — click Generate again.'));
+          img.src = url;
+        });
+
+        showMedia('image', url, 'vortx-ai-imax-frame.png');
+      }
+
+      generateBtn.addEventListener('click', async () => {
+        const eng = engineSelect.value;
+        const key = apiKeyInput.value.trim();
+        const fullPrompt = buildCinemaPrompt();
+
+        if (eng !== 'free-frame' && !key) {
+          statusText.textContent = 'ERROR — PASTE YOUR API TOKEN FIRST (OR CHOOSE FREE 4K FRAME)';
+          apiKeyInput.focus();
           return;
         }
-        pausePlayback();
-        state.currentTime = 0;
-        updateTimeUI();
 
-        const exportBtn = document.getElementById('exportWebmBtn');
-        exportBtn.disabled = true;
-        renderBtn.disabled = true;
-        renderStatus.textContent = `ENCODING ${state.duration}S .WEBM MASTER...`;
+        generateBtn.disabled = true;
+        loaderOverlay.style.display = 'flex';
+        statusText.textContent = 'GENERATING REAL AI OUTPUT...';
 
-        startPlayback();
-        const videoStream = canvas.captureStream(30);
-        const combinedTracks = [...videoStream.getVideoTracks()];
-        if (state.audioEnabled && mediaDest) {
-          combinedTracks.push(...mediaDest.stream.getAudioTracks());
+        try {
+          if (eng === 'free-frame') {
+            await generateFreePhotorealisticFrame(fullPrompt);
+          } else if (eng === 'hf-video') {
+            await generateHuggingFaceVideo(fullPrompt, key, modelSelect.value);
+          } else if (eng === 'fal-video') {
+            await generateFalVideo(fullPrompt, key, modelSelect.value);
+          }
+          statusText.textContent = 'COMPLETE — REAL AI MASTER READY';
+        } catch (err) {
+          statusText.textContent = err.message;
+        } finally {
+          loaderOverlay.style.display = 'none';
+          generateBtn.disabled = false;
         }
-
-        const mixedStream = new MediaStream(combinedTracks);
-        const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')
-          ? 'video/webm;codecs=vp9,opus'
-          : 'video/webm';
-        const recorder = new MediaRecorder(mixedStream, { mimeType: mime });
-        const chunks = [];
-
-        recorder.ondataavailable = (e) => {
-          if (e.data && e.data.size > 0) chunks.push(e.data);
-        };
-
-        recorder.onstop = () => {
-          const blob = new Blob(chunks, { type: 'video/webm' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = `vortx-ai-${state.lens.toLowerCase()}-${state.duration}s.webm`;
-          a.click();
-          URL.revokeObjectURL(url);
-          exportBtn.disabled = false;
-          renderBtn.disabled = false;
-          renderStatus.textContent = `EXPORTED ${state.duration}S .WEBM MASTER`;
-        };
-
-        recorder.start();
-        setTimeout(() => {
-          pausePlayback();
-          if (recorder.state !== 'inactive') recorder.stop();
-        }, state.duration * 1000 + 120);
       });
 
-      // Initial Boot
-      syncSpecBadges();
-      updateTimeUI();
-      drawScene(0);
+      syncEngineUI();
     })();
   </script>
 </body>
