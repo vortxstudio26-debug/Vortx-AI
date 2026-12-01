@@ -3,386 +3,160 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VORTX AI — Real Photorealistic IMAX Video Studio</title>
+  <title>VORTX AI — Free IMAX Cinema Studio</title>
   <style>
     :root {
       --bg-void: #020408;
       --bg-panel: #060b16;
       --bg-card: #0a1326;
-      --bg-elevated: #0f1d3a;
-      --blue-deep: #0b2447;
       --blue-core: #1d4ed8;
       --blue-bright: #3b82f6;
-      --blue-glow: rgba(59, 130, 246, 0.28);
-      --white-pure: #ffffff;
-      --white-soft: #e2e8f0;
-      --text-muted: #8aa0c4;
-      --border-subtle: rgba(59, 130, 246, 0.24);
-      --border-strong: rgba(255, 255, 255, 0.18);
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --white: #ffffff;
+      --muted: #8aa0c4;
+      --border: rgba(59, 130, 246, 0.28);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background-color: var(--bg-void);
-      color: var(--white-pure);
-      font-family: var(--font-sans);
+      background: var(--bg-void);
+      color: var(--white);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      overflow-x: hidden;
-      background-image:
-        radial-gradient(circle at 18% 12%, rgba(29, 78, 216, 0.16), transparent 42%),
-        radial-gradient(circle at 85% 88%, rgba(11, 36, 71, 0.35), transparent 48%);
     }
 
     header {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       padding: 14px 20px;
-      background: rgba(6, 11, 22, 0.94);
-      border-bottom: 1px solid var(--border-subtle);
-      backdrop-filter: blur(12px);
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      gap: 10px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
       flex-wrap: wrap;
+      gap: 10px;
     }
 
-    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
 
-    .brand-mark {
+    .logo {
       width: 34px;
       height: 34px;
       border-radius: 6px;
-      background: linear-gradient(135deg, var(--white-pure) 0%, var(--blue-bright) 55%, var(--blue-deep) 100%);
+      background: linear-gradient(135deg, #ffffff, #3b82f6, #0b2447);
+      color: #020408;
+      font-weight: 900;
       display: grid;
       place-items: center;
-      color: var(--bg-void);
-      font-weight: 900;
-      font-size: 16px;
-      box-shadow: 0 0 18px var(--blue-glow);
     }
 
-    .brand-title h1 {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      color: var(--white-pure);
-      line-height: 1.1;
-    }
+    h1 { font-size: 16px; letter-spacing: 0.14em; }
+    .sub { font-size: 10px; color: var(--muted); letter-spacing: 0.12em; }
 
-    .brand-title span {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.16em;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      display: block;
-      margin-top: 2px;
-    }
-
-    .pill {
-      font-family: var(--font-mono);
+    .badge {
       font-size: 11px;
       padding: 5px 10px;
       border-radius: 4px;
-      border: 1px solid var(--border-subtle);
       background: var(--bg-card);
-      color: var(--white-soft);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      border: 1px solid var(--border);
+      color: #93c5fd;
     }
 
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--blue-bright);
-      box-shadow: 0 0 8px var(--blue-bright);
-    }
-
-    .workspace {
-      display: grid;
-      grid-template-columns: 360px 1fr;
-      flex: 1;
-      min-height: calc(100vh - 63px);
-    }
-
-    @media (max-width: 960px) {
-      .workspace { grid-template-columns: 1fr; }
-    }
-
-    .sidebar {
-      background: var(--bg-panel);
-      border-right: 1px solid var(--border-subtle);
+    main {
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
       padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
     }
 
-    .control-group {
+    .card {
       background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 13px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 12px;
     }
 
-    .group-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: var(--font-mono);
+    .label {
       font-size: 11px;
-      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      color: var(--muted);
     }
 
-    .group-header strong { color: var(--white-pure); font-weight: 600; }
-
-    .segmented {
+    .grid-2 {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
 
-    .seg-btn {
-      background: var(--bg-void);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
-      padding: 8px 6px;
-      border-radius: 5px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.16s ease;
-      text-align: center;
+    @media (max-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr; }
     }
 
-    .seg-btn:hover { border-color: var(--blue-bright); color: var(--white-pure); }
-
-    .seg-btn.active {
-      background: linear-gradient(180deg, var(--blue-core), var(--blue-deep));
-      border-color: var(--white-pure);
-      color: var(--white-pure);
-      box-shadow: 0 0 14px rgba(29, 78, 216, 0.45);
-    }
-
-    select, input[type="password"], input[type="text"], textarea {
+    select, textarea {
       width: 100%;
       background: var(--bg-void);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--border);
       border-radius: 6px;
-      color: var(--white-pure);
-      font-family: var(--font-sans);
+      color: var(--white);
+      padding: 10px;
       font-size: 13px;
-      padding: 9px 11px;
       outline: none;
     }
 
-    select:focus, input:focus, textarea:focus { border-color: var(--blue-bright); }
+    textarea { min-height: 74px; resize: vertical; }
 
-    .helper-note {
-      font-size: 11px;
-      color: var(--text-muted);
-      line-height: 1.4;
-    }
-
-    .helper-note a { color: var(--blue-bright); text-decoration: underline; }
-
-    .stage {
-      padding: 18px 20px;
+    .btn-row {
       display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .prompt-deck {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .preset-chips { display: flex; gap: 6px; flex-wrap: wrap; }
-
-    .chip {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      padding: 5px 9px;
-      border-radius: 4px;
-      background: var(--bg-void);
-      border: 1px solid var(--border-subtle);
-      color: var(--white-soft);
-      cursor: pointer;
-    }
-
-    .chip:hover { border-color: var(--blue-bright); color: var(--white-pure); }
-
-    .prompt-input-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 10px;
-    }
-
-    @media (max-width: 680px) {
-      .prompt-input-row { grid-template-columns: 1fr; }
-    }
-
-    textarea { resize: vertical; min-height: 76px; line-height: 1.45; }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--white-pure) 0%, #dbeafe 100%);
-      color: var(--bg-void);
-      border: none;
+    button, a.btn {
+      padding: 11px 16px;
       border-radius: 6px;
-      padding: 0 22px;
-      min-height: 46px;
-      font-weight: 800;
-      font-size: 13px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 0 0 20px rgba(255, 255, 255, 0.22);
-    }
-
-    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
-
-    .monitor-shell {
-      background: #000000;
-      border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.85);
-    }
-
-    .monitor-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 9px 14px;
-      background: var(--bg-panel);
-      border-bottom: 1px solid var(--border-subtle);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-muted);
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .monitor-bar strong { color: var(--white-pure); }
-
-    .viewport-stage {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      min-height: 260px;
-      max-height: 540px;
-      background: #03060d;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    #outputVideo, #outputImage {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: none;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 24px;
-      max-width: 460px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .empty-state h2 {
-      font-size: 15px;
-      letter-spacing: 0.08em;
-      color: var(--white-pure);
-      text-transform: uppercase;
-    }
-
-    .empty-state p {
-      font-size: 12px;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-
-    .loader-overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(2, 4, 8, 0.84);
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      padding: 20px;
-      text-align: center;
-      z-index: 10;
-    }
-
-    .spinner {
-      width: 38px;
-      height: 38px;
-      border: 3px solid rgba(59, 130, 246, 0.25);
-      border-top-color: var(--white-pure);
-      border-radius: 50%;
-      animation: spin 0.9s linear infinite;
-    }
-
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    .transport {
-      padding: 12px 16px;
-      background: var(--bg-panel);
-      border-top: 1px solid var(--border-subtle);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .btn-export {
-      background: var(--blue-core);
-      border: 1px solid var(--blue-bright);
-      color: var(--white-pure);
-      padding: 8px 16px;
-      border-radius: 5px;
       font-size: 12px;
       font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
       cursor: pointer;
       text-decoration: none;
+      border: none;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
     }
 
-    .btn-export.disabled {
-      opacity: 0.4;
-      pointer-events: none;
+    .btn-white {
+      background: var(--white);
+      color: var(--bg-void);
+      flex: 1;
+    }
+
+    .btn-blue {
+      background: var(--blue-core);
+      color: var(--white);
+      border: 1px solid var(--blue-bright);
+    }
+
+    .studio-frame {
+      width: 100%;
+      height: 760px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #000;
+    }
+
+    .status {
+      font-size: 12px;
+      color: #93c5fd;
     }
   </style>
 </head>
@@ -390,369 +164,76 @@
 
   <header>
     <div class="brand">
-      <div class="brand-mark">VX</div>
-      <div class="brand-title">
+      <div class="logo">VX</div>
+      <div>
         <h1>VORTX AI</h1>
-        <span>PHOTOREALISTIC IMAX VIDEO &amp; FRAME ENGINE</span>
+        <div class="sub">100% FREE IMAX 70MM VIDEO STUDIO</div>
       </div>
     </div>
-    <div class="pill"><span class="status-dot"></span> REAL DIFFUSION PIPELINE</div>
+    <div class="badge">NO API KEY • NO CARD REQUIRED</div>
   </header>
 
-  <main class="workspace">
-    <aside class="sidebar">
+  <main>
+    <!-- Step 1: IMAX Prompt Enhancer -->
+    <div class="card">
+      <div class="label">Step 1 — Build &amp; Copy Your IMAX Cinema Prompt</div>
 
-      <!-- Real AI Engine Selector -->
-      <div class="control-group">
-        <div class="group-header">
-          <span>AI Generation Engine</span>
-          <strong>REAL MODELS</strong>
-        </div>
-        <select id="engineSelect">
-          <option value="hf-video">Hugging Face Video (Free Token — LTX-Video / Wan 2.2)</option>
-          <option value="fal-video">fal.ai Pro Video (Kling 3.0 Pro / Veo 3.1 / Wan 2.7)</option>
-          <option value="free-frame">Instant 4K Photorealistic Frame (No Token Required)</option>
+      <div class="grid-2">
+        <select id="lensSelect">
+          <option value="IMAX 70mm 1.43:1 live-action cinema, ultra-photorealistic">Lens: IMAX 70mm Photorealistic</option>
+          <option value="3D stereoscopic cinema depth, dramatic volumetric lighting">Lens: 3D Cinema Depth</option>
+          <option value="35mm anamorphic widescreen film grain, Christopher Nolan cinematography">Lens: 2D Anamorphic Film</option>
         </select>
 
-        <div id="modelWrap">
-          <select id="modelSelect"></select>
-        </div>
-
-        <div id="keyWrap">
-          <input type="password" id="apiKeyInput" placeholder="Paste your HF Token (hf_...) or fal.ai Key" />
-          <p class="helper-note" id="keyHelp">
-            Get a free token at <a href="https://huggingface.co/settings/tokens" target="_blank" rel="noopener">huggingface.co/settings/tokens</a> (enable <b>Make calls to Inference Providers</b>). Saved locally in your browser.
-          </p>
-        </div>
-      </div>
-
-      <!-- Lens Format -->
-      <div class="control-group">
-        <div class="group-header">
-          <span>Cinema Lens Format</span>
-          <strong id="lensLabel">IMAX 70MM</strong>
-        </div>
-        <div class="segmented" id="lensSelector">
-          <button type="button" class="seg-btn active" data-lens="IMAX 70mm 1.43:1 film, ultra-sharp photorealistic">IMAX</button>
-          <button type="button" class="seg-btn" data-lens="3D stereoscopic cinema depth, volumetric foreground parallax">3D Depth</button>
-          <button type="button" class="seg-btn" data-lens="2D 35mm anamorphic widescreen film grain">2D Film</button>
-        </div>
-      </div>
-
-      <!-- Camera Choreography -->
-      <div class="control-group">
-        <div class="group-header">
-          <span>Camera Motion</span>
-          <strong>DIRECTOR RIG</strong>
-        </div>
-        <select id="cameraRig">
-          <option value="front-facing high-speed aerial charge straight toward camera with dramatic mid-air halt">Front-Facing Aerial Charge &amp; Halt</option>
-          <option value="unbroken first-person battle POV rushing through debris and lightning shockwaves">Unbroken First-Person Battle POV</option>
-          <option value="dramatic 360-degree orbital tracking shot around the central warrior">360° Celestial Orbit</option>
-          <option value="low-angle IMAX crane push-in with volumetric storm clouds and rim lighting">Low-Angle Titan Push-In</option>
+        <select id="cameraSelect">
+          <option value="front-facing high-speed aerial charge toward camera with mid-air halt">Motion: Front-Facing Aerial Charge</option>
+          <option value="unbroken first-person battle POV flying through lightning and debris">Motion: First-Person Battle POV</option>
+          <option value="dramatic 360-degree orbital camera sweep around the subject">Motion: 360° Celestial Orbit</option>
         </select>
       </div>
 
-      <!-- Aspect Ratio -->
-      <div class="control-group">
-        <div class="group-header">
-          <span>Frame Aspect Ratio</span>
-          <strong>EXPORT</strong>
-        </div>
-        <select id="aspectSelect">
-          <option value="16:9">16:9 Widescreen Cinema (1280×720)</option>
-          <option value="9:16">9:16 Vertical Shorts (720×1280)</option>
-        </select>
+      <textarea id="sceneInput">Armored celestial storm warrior riding a four-tusked white elephant through dark thunderclouds, golden lightning bolts, epic mythological war scene</textarea>
+
+      <div class="btn-row">
+        <button type="button" class="btn-white" id="copyPromptBtn">Copy Enhanced IMAX Prompt</button>
+        <a class="btn btn-blue" href="https://aistudio.google.com" target="_blank" rel="noopener">Open Free Veo 3 (Google)</a>
+        <a class="btn btn-blue" href="https://huggingface.co/spaces/Lightricks/ltx-video-distilled" target="_blank" rel="noopener">Open Full-Screen Video Engine</a>
       </div>
 
-    </aside>
+      <div class="status" id="copyStatus">Tap "Copy Enhanced IMAX Prompt", then paste it into the free video studio below.</div>
+    </div>
 
-    <section class="stage">
-      <div class="prompt-deck">
-        <div class="group-header">
-          <span>Scene Prompt (Auto-Enhanced for Photorealism)</span>
-        </div>
-        <div class="preset-chips">
-          <button type="button" class="chip" data-prompt="Armored celestial storm warrior riding a massive four-tusked white Airavata elephant flying mid-air through dark thunderclouds, golden vajra lightning bolts, epic mythological war cinema">Storm Warrior &amp; White Elephant</button>
-          <button type="button" class="chip" data-prompt="Ancient Indian warrior king in obsidian and gold armor standing on a cliff edge overlooking a burning cosmic battlefield at twilight, embers flying, hyper-realistic live action movie still">Mythological War King</button>
-          <button type="button" class="chip" data-prompt="Futuristic black and dark-blue armored titan descending from orbit through hyper-realistic storm clouds with sonic boom shockwaves, Christopher Nolan IMAX cinematography">Orbital Titan Descent</button>
-        </div>
-
-        <div class="prompt-input-row">
-          <textarea id="promptInput" placeholder="Describe your exact scene in detail (subject, armor, lighting, weather, action)...">Armored celestial storm warrior riding a massive four-tusked white Airavata elephant flying mid-air through dark thunderclouds, golden vajra lightning bolts, epic mythological war cinema, live-action photorealistic</textarea>
-          <button type="button" class="btn-primary" id="generateBtn">Generate Real AI</button>
-        </div>
-      </div>
-
-      <div class="monitor-shell">
-        <div class="monitor-bar">
-          <div>OUTPUT: <strong id="outputModeBadge">REAL AI VIDEO (.MP4)</strong></div>
-          <div id="statusText">READY — SELECT ENGINE &amp; CLICK GENERATE</div>
-        </div>
-
-        <div class="viewport-stage">
-          <div class="empty-state" id="emptyState">
-            <h2>VORTX AI Cinema Viewport</h2>
-            <p>Select <b>Instant 4K Photorealistic Frame</b> to render a real movie frame immediately, or paste a free <b>Hugging Face</b> / <b>fal.ai</b> key on the left to generate real AI <code>.MP4</code> videos.</p>
-          </div>
-
-          <video id="outputVideo" controls autoplay loop playsinline></video>
-          <img id="outputImage" alt="Generated Photorealistic Frame" />
-
-          <div class="loader-overlay" id="loaderOverlay">
-            <div class="spinner"></div>
-            <strong id="loaderTitle">RENDERING PHOTOREALISTIC AI SEQUENCE...</strong>
-            <span class="helper-note" id="loaderSub">Real diffusion video generation typically takes 25–60 seconds.</span>
-          </div>
-        </div>
-
-        <div class="transport">
-          <span class="helper-note" id="finalPromptPreview">Lens &amp; camera rig tags are automatically fused into your prompt.</span>
-          <a id="downloadBtn" class="btn-export disabled" download="vortx-ai-output.mp4">Download Master File</a>
-        </div>
-      </div>
-    </section>
+    <!-- Step 2: Embedded Free AI Video Engine -->
+    <div class="card">
+      <div class="label">Step 2 — Free Live AI Video Generator (LTX-Video 13B)</div>
+      <iframe
+        class="studio-frame"
+        src="https://lightricks-ltx-video-distilled.hf.space"
+        title="Free LTX-Video 13B AI Video Generator"
+        allow="clipboard-read; clipboard-write"
+      ></iframe>
+    </div>
   </main>
 
   <script>
-    (() => {
-      const engineSelect = document.getElementById('engineSelect');
-      const modelSelect = document.getElementById('modelSelect');
-      const modelWrap = document.getElementById('modelWrap');
-      const keyWrap = document.getElementById('keyWrap');
-      const apiKeyInput = document.getElementById('apiKeyInput');
-      const keyHelp = document.getElementById('keyHelp');
-      const cameraRig = document.getElementById('cameraRig');
-      const aspectSelect = document.getElementById('aspectSelect');
-      const promptInput = document.getElementById('promptInput');
-      const generateBtn = document.getElementById('generateBtn');
-      const statusText = document.getElementById('statusText');
-      const outputModeBadge = document.getElementById('outputModeBadge');
-      const emptyState = document.getElementById('emptyState');
-      const outputVideo = document.getElementById('outputVideo');
-      const outputImage = document.getElementById('outputImage');
-      const loaderOverlay = document.getElementById('loaderOverlay');
-      const loaderTitle = document.getElementById('loaderTitle');
-      const loaderSub = document.getElementById('loaderSub');
-      const downloadBtn = document.getElementById('downloadBtn');
+    const copyBtn = document.getElementById('copyPromptBtn');
+    const copyStatus = document.getElementById('copyStatus');
+    const sceneInput = document.getElementById('sceneInput');
+    const lensSelect = document.getElementById('lensSelect');
+    const cameraSelect = document.getElementById('cameraSelect');
 
-      let selectedLensPrompt = 'IMAX 70mm 1.43:1 film, ultra-sharp photorealistic';
-
-      const MODELS = {
-        'hf-video': [
-          { id: 'Lightricks/LTX-Video-0.9.8-13B-distilled', label: 'LTX-Video 13B Distilled (Fast AI Video)' },
-          { id: 'Wan-AI/Wan2.2-TI2V-5B', label: 'Wan 2.2 5B (High-Fidelity AI Video)' }
-        ],
-        'fal-video': [
-          { id: 'fal-ai/kling-video/v3/pro/text-to-video', label: 'Kling 3.0 Pro (Cinema + Audio)' },
-          { id: 'fal-ai/veo3.1', label: 'Google Veo 3.1 (Top Photorealism + Audio)' },
-          { id: 'fal-ai/wan/v2.7/text-to-video', label: 'Alibaba Wan 2.7 (Smooth Motion)' }
-        ]
-      };
-
-      function syncEngineUI() {
-        const eng = engineSelect.value;
-        apiKeyInput.value = localStorage.getItem('vortx_key_' + eng) || '';
-
-        if (eng === 'free-frame') {
-          modelWrap.style.display = 'none';
-          keyWrap.style.display = 'none';
-          outputModeBadge.textContent = 'PHOTOREALISTIC 4K STILL (.PNG)';
-          generateBtn.textContent = 'Generate 4K Frame';
-        } else {
-          modelWrap.style.display = 'block';
-          keyWrap.style.display = 'block';
-          modelSelect.innerHTML = MODELS[eng]
-            .map((m) => `<option value="${m.id}">${m.label}</option>`)
-            .join('');
-          outputModeBadge.textContent = 'REAL AI VIDEO (.MP4)';
-          generateBtn.textContent = 'Generate Real Video';
-
-          if (eng === 'hf-video') {
-            apiKeyInput.placeholder = 'Paste Hugging Face Token (hf_...)';
-            keyHelp.innerHTML = 'Free token from <a href="https://huggingface.co/settings/tokens" target="_blank" rel="noopener">huggingface.co/settings/tokens</a> with <b>Inference Providers</b> permission.';
-          } else {
-            apiKeyInput.placeholder = 'Paste fal.ai API Key (key_id:key_secret)';
-            keyHelp.innerHTML = 'Get an API key at <a href="https://fal.ai/dashboard/keys" target="_blank" rel="noopener">fal.ai/dashboard/keys</a> for Kling 3.0 Pro &amp; Veo 3.1.';
-          }
-        }
+    copyBtn.addEventListener('click', async () => {
+      const enhanced = `${sceneInput.value.trim()}, ${cameraSelect.value}, ${lensSelect.value}, 8k hyper-detailed, realistic physics, dramatic shadows`;
+      try {
+        await navigator.clipboard.writeText(enhanced);
+        copyStatus.textContent = 'COPIED! Now paste it into the Prompt box below and tap Generate.';
+      } catch (_) {
+        sceneInput.value = enhanced;
+        sceneInput.select();
+        document.execCommand('copy');
+        copyStatus.textContent = 'ENHANCED & COPIED! Paste it into the Prompt box below.';
       }
-
-      apiKeyInput.addEventListener('input', () => {
-        localStorage.setItem('vortx_key_' + engineSelect.value, apiKeyInput.value.trim());
-      });
-
-      engineSelect.addEventListener('change', syncEngineUI);
-
-      document.querySelectorAll('#lensSelector .seg-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('#lensSelector .seg-btn').forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          selectedLensPrompt = btn.dataset.lens;
-          document.getElementById('lensLabel').textContent = btn.textContent.toUpperCase();
-        });
-      });
-
-      document.querySelectorAll('.chip').forEach((chip) => {
-        chip.addEventListener('click', () => {
-          promptInput.value = chip.dataset.prompt;
-        });
-      });
-
-      function buildCinemaPrompt() {
-        const raw = promptInput.value.trim();
-        const rig = cameraRig.value;
-        return `${raw}, ${rig}, ${selectedLensPrompt}, photorealistic live-action cinema, dramatic volumetric lighting, 8k detail, no cartoon, no CGI look`;
-      }
-
-      function showMedia(type, url, filename) {
-        emptyState.style.display = 'none';
-        if (type === 'video') {
-          outputImage.style.display = 'none';
-          outputVideo.src = url;
-          outputVideo.style.display = 'block';
-          outputVideo.play().catch(() => {});
-        } else {
-          outputVideo.pause();
-          outputVideo.style.display = 'none';
-          outputImage.src = url;
-          outputImage.style.display = 'block';
-        }
-        downloadBtn.href = url;
-        downloadBtn.download = filename;
-        downloadBtn.classList.remove('disabled');
-      }
-
-      async function generateHuggingFaceVideo(fullPrompt, token, modelId) {
-        loaderTitle.textContent = `GENERATING VIDEO VIA ${modelId.split('/')[1]}...`;
-        loaderSub.textContent = 'Running real text-to-video diffusion on Hugging Face Inference...';
-
-        const resp = await fetch(`https://router.huggingface.co/hf-inference/models/${modelId}`, {
-          method: 'POST',
-          headers: {
-            'Authorization': `Bearer ${token}`,
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            inputs: fullPrompt,
-            parameters: {
-              negative_prompt: 'blurry, cartoon, low quality, distorted, watermark, text, static dot'
-            }
-          })
-        });
-
-        if (!resp.ok) {
-          const errText = await resp.text();
-          throw new Error(`Hugging Face Error (${resp.status}): ${errText.slice(0, 160)}`);
-        }
-
-        const videoBlob = await resp.blob();
-        const blobUrl = URL.createObjectURL(videoBlob);
-        showMedia('video', blobUrl, 'vortx-ai-cinema.mp4');
-      }
-
-      async function generateFalVideo(fullPrompt, apiKey, endpointId) {
-        loaderTitle.textContent = `SUBMITTING TO ${endpointId.split('/')[1].toUpperCase()}...`;
-        loaderSub.textContent = 'Queued on fal.ai GPU cluster. Rendering 1080p cinema sequence...';
-
-        const submitResp = await fetch(`https://queue.fal.run/${endpointId}`, {
-          method: 'POST',
-          headers: {
-            'Authorization': `Key ${apiKey}`,
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            prompt: fullPrompt,
-            aspect_ratio: aspectSelect.value
-          })
-        });
-
-        if (!submitResp.ok) {
-          const errText = await submitResp.text();
-          throw new Error(`fal.ai Error (${submitResp.status}): ${errText.slice(0, 160)}`);
-        }
-
-        const queueData = await submitResp.json();
-        const statusUrl = queueData.status_url;
-        const responseUrl = queueData.response_url;
-
-        while (true) {
-          await new Promise((r) => setTimeout(r, 3000));
-          const stResp = await fetch(statusUrl, {
-            headers: { 'Authorization': `Key ${apiKey}` }
-          });
-          const st = await stResp.json();
-          loaderSub.textContent = `GPU Status: ${st.status} — Please keep this tab open...`;
-
-          if (st.status === 'COMPLETED') break;
-          if (st.status === 'FAILED') throw new Error('Video generation failed on GPU worker.');
-        }
-
-        const resResp = await fetch(responseUrl, {
-          headers: { 'Authorization': `Key ${apiKey}` }
-        });
-        const finalData = await resResp.json();
-        const videoUrl = finalData?.video?.url || finalData?.data?.video?.url;
-        if (!videoUrl) throw new Error('No video URL returned in response.');
-
-        showMedia('video', videoUrl, 'vortx-ai-pro.mp4');
-      }
-
-      async function generateFreePhotorealisticFrame(fullPrompt) {
-        loaderTitle.textContent = 'RENDERING PHOTOREALISTIC 4K FRAME...';
-        loaderSub.textContent = 'Synthesizing IMAX 70mm live-action visual keyframe...';
-
-        const isPortrait = aspectSelect.value === '9:16';
-        const w = isPortrait ? 720 : 1280;
-        const h = isPortrait ? 1280 : 720;
-        const seed = Math.floor(Math.random() * 999999);
-        const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(fullPrompt)}?width=${w}&height=${h}&model=flux&nologo=true&seed=${seed}`;
-
-        await new Promise((resolve, reject) => {
-          const img = new Image();
-          img.crossOrigin = 'anonymous';
-          img.onload = () => resolve();
-          img.onerror = () => reject(new Error('Image server busy — click Generate again.'));
-          img.src = url;
-        });
-
-        showMedia('image', url, 'vortx-ai-imax-frame.png');
-      }
-
-      generateBtn.addEventListener('click', async () => {
-        const eng = engineSelect.value;
-        const key = apiKeyInput.value.trim();
-        const fullPrompt = buildCinemaPrompt();
-
-        if (eng !== 'free-frame' && !key) {
-          statusText.textContent = 'ERROR — PASTE YOUR API TOKEN FIRST (OR CHOOSE FREE 4K FRAME)';
-          apiKeyInput.focus();
-          return;
-        }
-
-        generateBtn.disabled = true;
-        loaderOverlay.style.display = 'flex';
-        statusText.textContent = 'GENERATING REAL AI OUTPUT...';
-
-        try {
-          if (eng === 'free-frame') {
-            await generateFreePhotorealisticFrame(fullPrompt);
-          } else if (eng === 'hf-video') {
-            await generateHuggingFaceVideo(fullPrompt, key, modelSelect.value);
-          } else if (eng === 'fal-video') {
-            await generateFalVideo(fullPrompt, key, modelSelect.value);
-          }
-          statusText.textContent = 'COMPLETE — REAL AI MASTER READY';
-        } catch (err) {
-          statusText.textContent = err.message;
-        } finally {
-          loaderOverlay.style.display = 'none';
-          generateBtn.disabled = false;
-        }
-      });
-
-      syncEngineUI();
-    })();
+    });
   </script>
 </body>
 </html>
