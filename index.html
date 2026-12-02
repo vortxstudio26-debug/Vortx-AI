@@ -3,17 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VORTX AI — Free IMAX Cinema Studio</title>
+  <title>VORTX AI — 15s IMAX Movie Production Studio</title>
   <style>
     :root {
       --bg-void: #020408;
       --bg-panel: #060b16;
       --bg-card: #0a1326;
+      --bg-elevated: #0f1d3a;
       --blue-core: #1d4ed8;
       --blue-bright: #3b82f6;
       --white: #ffffff;
+      --soft: #e2e8f0;
       --muted: #8aa0c4;
       --border: rgba(59, 130, 246, 0.28);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -21,86 +25,105 @@
     body {
       background: var(--bg-void);
       color: var(--white);
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: var(--font-sans);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      background-image:
+        radial-gradient(circle at 16% 10%, rgba(29, 78, 216, 0.18), transparent 42%),
+        radial-gradient(circle at 86% 90%, rgba(11, 36, 71, 0.36), transparent 48%);
     }
 
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 14px 20px;
-      background: var(--bg-panel);
+      padding: 14px 22px;
+      background: rgba(6, 11, 22, 0.94);
       border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
       flex-wrap: wrap;
       gap: 10px;
     }
 
-    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
 
-    .logo {
-      width: 34px;
-      height: 34px;
+    .mark {
+      width: 36px;
+      height: 36px;
       border-radius: 6px;
-      background: linear-gradient(135deg, #ffffff, #3b82f6, #0b2447);
+      background: linear-gradient(135deg, #ffffff 0%, #3b82f6 55%, #0b2447 100%);
       color: #020408;
       font-weight: 900;
       display: grid;
       place-items: center;
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
     }
 
-    h1 { font-size: 16px; letter-spacing: 0.14em; }
-    .sub { font-size: 10px; color: var(--muted); letter-spacing: 0.12em; }
+    .brand h1 { font-size: 16px; font-weight: 800; letter-spacing: 0.14em; }
+    .brand span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
 
-    .badge {
+    .status-pill {
+      font-family: var(--font-mono);
       font-size: 11px;
-      padding: 5px 10px;
-      border-radius: 4px;
+      padding: 6px 11px;
+      border-radius: 5px;
       background: var(--bg-card);
       border: 1px solid var(--border);
       color: #93c5fd;
     }
 
-    main {
-      max-width: 1100px;
-      width: 100%;
-      margin: 0 auto;
+    .workspace {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      flex: 1;
+    }
+
+    @media (max-width: 960px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .sidebar {
+      background: var(--bg-panel);
+      border-right: 1px solid var(--border);
       padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 16px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-    }
-
-    .label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--muted);
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
 
-    @media (max-width: 640px) {
-      .grid-2 { grid-template-columns: 1fr; }
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
     }
 
-    select, textarea {
+    .label-row strong { color: var(--white); }
+
+    input[type="text"], select, textarea {
       width: 100%;
       background: var(--bg-void);
       border: 1px solid var(--border);
@@ -108,132 +131,422 @@
       color: var(--white);
       padding: 10px;
       font-size: 13px;
+      line-height: 1.45;
       outline: none;
     }
 
-    textarea { min-height: 74px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { border-color: var(--blue-bright); }
 
-    .btn-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
     }
 
-    button, a.btn {
-      padding: 11px 16px;
-      border-radius: 6px;
+    .seg-btn {
+      background: var(--bg-void);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 6px;
+      border-radius: 5px;
       font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+      font-weight: 600;
       cursor: pointer;
-      text-decoration: none;
+    }
+
+    .seg-btn.active {
+      background: linear-gradient(180deg, var(--blue-core), #0b2447);
+      border-color: var(--white);
+      color: var(--white);
+    }
+
+    .helper {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .helper a { color: var(--blue-bright); }
+
+    .stage {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    textarea { min-height: 88px; resize: vertical; }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, #ffffff 0%, #dbeafe 100%);
+      color: #020408;
       border: none;
-      display: inline-flex;
+      border-radius: 6px;
+      padding: 13px 20px;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 0 24px rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .monitor {
+      background: #000;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .monitor-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 14px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .monitor-top strong { color: var(--white); }
+
+    .viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 260px;
+      background: #03060d;
+      display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .btn-white {
-      background: var(--white);
-      color: var(--bg-void);
-      flex: 1;
-    }
-
-    .btn-blue {
-      background: var(--blue-core);
-      color: var(--white);
-      border: 1px solid var(--blue-bright);
-    }
-
-    .studio-frame {
+    video#masterVideo {
       width: 100%;
-      height: 760px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: #000;
+      height: 100%;
+      object-fit: cover;
+      display: none;
     }
 
-    .status {
-      font-size: 12px;
-      color: #93c5fd;
+    .placeholder {
+      text-align: center;
+      max-width: 480px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
+
+    .placeholder h2 { font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; }
+    .placeholder p { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+    .loader {
+      position: absolute;
+      inset: 0;
+      background: rgba(2, 4, 8, 0.88);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid rgba(59, 130, 246, 0.25);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .transport {
+      padding: 12px 16px;
+      background: var(--bg-panel);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-download {
+      background: var(--blue-core);
+      border: 1px solid var(--blue-bright);
+      color: var(--white);
+      padding: 9px 16px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .btn-download.disabled { opacity: 0.4; pointer-events: none; }
   </style>
 </head>
 <body>
 
   <header>
     <div class="brand">
-      <div class="logo">VX</div>
+      <div class="mark">VX</div>
       <div>
         <h1>VORTX AI</h1>
-        <div class="sub">100% FREE IMAX 70MM VIDEO STUDIO</div>
+        <span>15S IMAX MOVIE-QUALITY DIFFUSION WORKSTATION</span>
       </div>
     </div>
-    <div class="badge">NO API KEY • NO CARD REQUIRED</div>
+    <div class="status-pill" id="connBadge">GPU ENGINE: CONNECT COLAB URL</div>
   </header>
 
-  <main>
-    <!-- Step 1: IMAX Prompt Enhancer -->
-    <div class="card">
-      <div class="label">Step 1 — Build &amp; Copy Your IMAX Cinema Prompt</div>
+  <main class="workspace">
+    <aside class="sidebar">
+      <!-- Free Colab GPU Connection -->
+      <div class="card">
+        <div class="label-row">
+          <span>Free GPU Server URL</span>
+          <strong>WAN 2.1</strong>
+        </div>
+        <input type="text" id="gpuUrlInput" placeholder="https://xxxx.gradio.live" />
+        <p class="helper">
+          Paste the free <code>.gradio.live</code> URL from your <a href="https://colab.research.google.com" target="_blank" rel="noopener">Google Colab T4 GPU</a> notebook. Saved automatically.
+        </p>
+      </div>
 
-      <div class="grid-2">
-        <select id="lensSelect">
-          <option value="IMAX 70mm 1.43:1 live-action cinema, ultra-photorealistic">Lens: IMAX 70mm Photorealistic</option>
-          <option value="3D stereoscopic cinema depth, dramatic volumetric lighting">Lens: 3D Cinema Depth</option>
-          <option value="35mm anamorphic widescreen film grain, Christopher Nolan cinematography">Lens: 2D Anamorphic Film</option>
+      <!-- Sequence Duration Mode -->
+      <div class="card">
+        <div class="label-row">
+          <span>Sequence Architecture</span>
+          <strong>FLOW MODE</strong>
+        </div>
+        <select id="modeSelect">
+          <option value="15s Seamless Movie Sequence (2-Beat Extend)">15s Seamless Movie Sequence (2-Beat Extend)</option>
+          <option value="8s Single Cinema Shot">8s Single Cinema Shot</option>
         </select>
+      </div>
 
+      <!-- Cinema Lens -->
+      <div class="card">
+        <div class="label-row">
+          <span>Optics &amp; Grading</span>
+          <strong id="lensTag">IMAX 70MM</strong>
+        </div>
+        <div class="segmented" id="lensGroup">
+          <button type="button" class="seg-btn active" data-lens="IMAX 70mm 1.43:1 film, deep volcanic chiaroscuro lighting, glowing embers">IMAX</button>
+          <button type="button" class="seg-btn" data-lens="3D stereoscopic cinema depth, volumetric lightning fog, dramatic parallax">3D Depth</button>
+          <button type="button" class="seg-btn" data-lens="35mm anamorphic widescreen film grain, Christopher Nolan dark realism">2D Film</button>
+        </div>
+      </div>
+
+      <!-- Camera Rig -->
+      <div class="card">
+        <div class="label-row">
+          <span>Camera Movement</span>
+          <strong>MOTION RIG</strong>
+        </div>
         <select id="cameraSelect">
-          <option value="front-facing high-speed aerial charge toward camera with mid-air halt">Motion: Front-Facing Aerial Charge</option>
-          <option value="unbroken first-person battle POV flying through lightning and debris">Motion: First-Person Battle POV</option>
-          <option value="dramatic 360-degree orbital camera sweep around the subject">Motion: 360° Celestial Orbit</option>
+          <option value="slow dramatic IMAX camera push-in with volumetric embers">Dramatic Push-In + Embers</option>
+          <option value="front-facing high-speed aerial charge straight toward camera with mid-air halt">Front-Facing Aerial Charge</option>
+          <option value="unbroken first-person battle POV rushing through lightning shockwaves">First-Person Battle POV</option>
+          <option value="sweeping 360-degree orbital crane shot around the warriors">360° Orbital Crane Shot</option>
         </select>
       </div>
+    </aside>
 
-      <textarea id="sceneInput">Armored celestial storm warrior riding a four-tusked white elephant through dark thunderclouds, golden lightning bolts, epic mythological war scene</textarea>
+    <section class="stage">
+      <div class="card">
+        <div class="label-row">
+          <span>15-Second Movie Storyboard (Beat 1 + Scene Extension Beat 2)</span>
+          <strong>AUTO-ENHANCED</strong>
+        </div>
 
-      <div class="btn-row">
-        <button type="button" class="btn-white" id="copyPromptBtn">Copy Enhanced IMAX Prompt</button>
-        <a class="btn btn-blue" href="https://aistudio.google.com" target="_blank" rel="noopener">Open Free Veo 3 (Google)</a>
-        <a class="btn btn-blue" href="https://huggingface.co/spaces/Lightricks/ltx-video-distilled" target="_blank" rel="noopener">Open Full-Screen Video Engine</a>
+        <div class="grid-2">
+          <div>
+            <div class="label-row" style="margin-bottom:6px;"><span>Beat 1 (00:00 – 00:08)</span></div>
+            <textarea id="beat1Input">Three divine armored warriors in intricate gold crowns and dark silk attire bound in heavy iron chains inside a dark volcanic cavern, chains shattering into golden sparks as they join hands in prayer</textarea>
+          </div>
+          <div>
+            <div class="label-row" style="margin-bottom:6px;"><span>Beat 2 Extension (00:08 – 00:15)</span></div>
+            <textarea id="beat2Input">A dark-armored demonic sorcerer fires a crimson-black energy blast blocked by a blinding beam of celestial light, a cosmic goddess in a glowing galaxy saree descends and dissolves into swirling golden stardust</textarea>
+          </div>
+        </div>
+
+        <button type="button" class="btn-primary" id="renderMovieBtn">Generate 15s Movie-Quality Video (.MP4)</button>
       </div>
 
-      <div class="status" id="copyStatus">Tap "Copy Enhanced IMAX Prompt", then paste it into the free video studio below.</div>
-    </div>
+      <div class="monitor">
+        <div class="monitor-top">
+          <div>MASTER OUTPUT: <strong>15S IMAX CINEMA (.MP4)</strong></div>
+          <div id="statusLine">READY — PASTE COLAB GPU URL &amp; CLICK GENERATE</div>
+        </div>
 
-    <!-- Step 2: Embedded Free AI Video Engine -->
-    <div class="card">
-      <div class="label">Step 2 — Free Live AI Video Generator (LTX-Video 13B)</div>
-      <iframe
-        class="studio-frame"
-        src="https://lightricks-ltx-video-distilled.hf.space"
-        title="Free LTX-Video 13B AI Video Generator"
-        allow="clipboard-read; clipboard-write"
-      ></iframe>
-    </div>
+        <div class="viewport">
+          <div class="placeholder" id="emptyBox">
+            <h2>VORTX AI 15s Cinema Viewport</h2>
+            <p>Connect your free Google Colab T4 GPU link on the left, then click <b>Generate 15s Movie-Quality Video</b> to render a real two-beat extended cinema sequence.</p>
+          </div>
+
+          <video id="masterVideo" controls autoplay loop playsinline></video>
+
+          <div class="loader" id="loaderBox">
+            <div class="spinner"></div>
+            <strong id="loaderHead">RENDERING 15-SECOND IMAX SEQUENCE ON GPU...</strong>
+            <span class="helper" id="loaderSub">Generating Beat 1 (0–8s) and extending Beat 2 (8–15s). Takes ~90–140 seconds on free T4 GPU.</span>
+          </div>
+        </div>
+
+        <div class="transport">
+          <span class="helper">Zero watermarks • Full 15-second two-beat extension pipeline</span>
+          <a id="downloadLink" class="btn-download disabled" download="vortx-ai-15s-movie.mp4">Download 15s .MP4 Master</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <script>
-    const copyBtn = document.getElementById('copyPromptBtn');
-    const copyStatus = document.getElementById('copyStatus');
-    const sceneInput = document.getElementById('sceneInput');
-    const lensSelect = document.getElementById('lensSelect');
-    const cameraSelect = document.getElementById('cameraSelect');
+    (() => {
+      const gpuUrlInput = document.getElementById('gpuUrlInput');
+      const connBadge = document.getElementById('connBadge');
+      const modeSelect = document.getElementById('modeSelect');
+      const cameraSelect = document.getElementById('cameraSelect');
+      const beat1Input = document.getElementById('beat1Input');
+      const beat2Input = document.getElementById('beat2Input');
+      const renderMovieBtn = document.getElementById('renderMovieBtn');
+      const statusLine = document.getElementById('statusLine');
+      const emptyBox = document.getElementById('emptyBox');
+      const masterVideo = document.getElementById('masterVideo');
+      const loaderBox = document.getElementById('loaderBox');
+      const loaderSub = document.getElementById('loaderSub');
+      const downloadLink = document.getElementById('downloadLink');
 
-    copyBtn.addEventListener('click', async () => {
-      const enhanced = `${sceneInput.value.trim()}, ${cameraSelect.value}, ${lensSelect.value}, 8k hyper-detailed, realistic physics, dramatic shadows`;
-      try {
-        await navigator.clipboard.writeText(enhanced);
-        copyStatus.textContent = 'COPIED! Now paste it into the Prompt box below and tap Generate.';
-      } catch (_) {
-        sceneInput.value = enhanced;
-        sceneInput.select();
-        document.execCommand('copy');
-        copyStatus.textContent = 'ENHANCED & COPIED! Paste it into the Prompt box below.';
+      let activeLens = 'IMAX 70mm 1.43:1 film, deep volcanic chiaroscuro lighting, glowing embers';
+
+      // Restore saved Colab URL
+      const savedUrl = localStorage.getItem('vortx_colab_url') || '';
+      if (savedUrl) {
+        gpuUrlInput.value = savedUrl;
+        connBadge.textContent = 'GPU ENGINE: CONFIGURED';
       }
-    });
+
+      gpuUrlInput.addEventListener('input', () => {
+        const val = gpuUrlInput.value.trim().replace(/\/+$/, '');
+        localStorage.setItem('vortx_colab_url', val);
+        connBadge.textContent = val ? 'GPU ENGINE: READY' : 'GPU ENGINE: CONNECT COLAB URL';
+      });
+
+      document.querySelectorAll('#lensGroup .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#lensGroup .seg-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeLens = btn.dataset.lens;
+          document.getElementById('lensTag').textContent = btn.textContent.toUpperCase();
+        });
+      });
+
+      async function callGradioEndpoint(baseUrl, payloadData) {
+        const prefixes = ['/gradio_api/call/generate_cinema', '/call/generate_cinema'];
+        let eventId = null;
+        let activePrefix = prefixes[0];
+
+        for (const p of prefixes) {
+          const res = await fetch(baseUrl + p, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ data: payloadData })
+          });
+          if (res.ok) {
+            const json = await res.json();
+            eventId = json.event_id;
+            activePrefix = p;
+            break;
+          }
+        }
+
+        if (!eventId) {
+          throw new Error('Could not reach GPU server. Check that your Colab cell is still running.');
+        }
+
+        // Poll SSE stream for completed video
+        const sseResp = await fetch(`${baseUrl}${activePrefix}/${eventId}`);
+        const text = await sseResp.text();
+        const lines = text.split('\n');
+        for (let i = 0; i < lines.length; i++) {
+          if (lines[i].startsWith('event: error')) {
+            throw new Error('GPU rendering error — check Colab output log.');
+          }
+          if (lines[i].startsWith('data: ')) {
+            const parsed = JSON.parse(lines[i].slice(6));
+            if (Array.isArray(parsed) && parsed[0]?.url) {
+              return parsed[0].url;
+            }
+          }
+        }
+        throw new Error('No video returned from GPU server.');
+      }
+
+      renderMovieBtn.addEventListener('click', async () => {
+        const baseUrl = gpuUrlInput.value.trim().replace(/\/+$/, '');
+        if (!baseUrl) {
+          statusLine.textContent = 'PASTE YOUR FREE GOOGLE COLAB .GRADIO.LIVE URL FIRST';
+          gpuUrlInput.focus();
+          return;
+        }
+
+        const p1 = `${beat1Input.value.trim()}, ${cameraSelect.value}`;
+        const p2 = `${beat2Input.value.trim()}, ${cameraSelect.value}`;
+
+        renderMovieBtn.disabled = true;
+        loaderBox.style.display = 'flex';
+        statusLine.textContent = 'RENDERING MOVIE SEQUENCE ON T4 GPU...';
+        loaderSub.textContent = 'Running 35-step Wan 2.1 cinema diffusion on your free Colab GPU...';
+
+        try {
+          const videoUrl = await callGradioEndpoint(baseUrl, [
+            p1,
+            p2,
+            activeLens,
+            modeSelect.value
+          ]);
+
+          emptyBox.style.display = 'none';
+          masterVideo.src = videoUrl;
+          masterVideo.style.display = 'block';
+          masterVideo.play().catch(() => {});
+
+          downloadLink.href = videoUrl;
+          downloadLink.classList.remove('disabled');
+          connBadge.textContent = 'GPU ENGINE: CONNECTED';
+          statusLine.textContent = 'COMPLETE — 15S MOVIE-QUALITY MASTER READY';
+        } catch (err) {
+          statusLine.textContent = err.message;
+        } finally {
+          loaderBox.style.display = 'none';
+          renderMovieBtn.disabled = false;
+        }
+      });
+    })();
   </script>
 </body>
 </html>
